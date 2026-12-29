@@ -196,10 +196,10 @@ tr:last-child td { border: 0; }
   .code-block:has(> .copy-button)::before { content: "Lua"; color: var(--muted); font-size: var(--small); position: absolute; top: .69rem; left: 1.25rem; }
   .page-copy { margin-top: .1rem; }
 }
-@media (max-width: 390px) {
+@media (max-width: 440px) {
   .mast-inner { gap: .45rem; }
   .search-trigger span:not(.search-icon) { font-size: 0; }
-  .search-trigger { padding: .5rem .55rem; }
+  .search-trigger { gap: 0; justify-content: center; width: 2.25rem; height: 2.25rem; }
 }
 
 .window-screenshot { display: block; margin-bottom: 1rem; border: 1px solid var(--rule); border-radius: .55rem; overflow: hidden; background: var(--console); }
