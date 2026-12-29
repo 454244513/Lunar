@@ -143,6 +143,7 @@ local Theme = {
 table.freeze(Theme)
 local windows = setmetatable({}, { __mode = "k" })
 local DefaultTheme = "Dark"
+local LunarLogo = "rbxassetid://127329347910657"
 local Palettes: { [string]: { [string]: Color3 } } = {
 	Dark = Theme.Colors,
 	Light = table.freeze({
@@ -1567,8 +1568,17 @@ function Library:CreateSidebar(config: { parent: Instance? }): any
 	local target = parent or self.Sidebar
 	assert(target == self.Sidebar, "CreateSidebar expects window.Sidebar")
 	self.BrandHeader = frame("BrandHeader", target, UDim2.new(1, 0, 0, Theme.Sizes.HeaderHeight))
+	self.BrandLogo = create("ImageLabel", {
+		Name = "LunarMark",
+		Parent = self.BrandHeader,
+		Size = UDim2.fromOffset(28, 28),
+		Position = UDim2.new(0, 24, 0.5, -14),
+		BackgroundTransparency = 1,
+		Image = LunarLogo,
+		ScaleType = Enum.ScaleType.Fit,
+	})
 	self.BrandTitle =
-		label(self.BrandHeader, "Title", self.Title, 14, "Text", UDim2.new(1, -48, 0, 30), UDim2.fromOffset(24, 10))
+		label(self.BrandHeader, "Title", self.Title, 14, "Text", UDim2.new(1, -84, 0, 30), UDim2.fromOffset(60, 10))
 	self.BrandTitle.Font = Enum.Font.GothamMedium
 	self.BrandSubtitle = label(
 		self.BrandHeader,
@@ -1576,8 +1586,8 @@ function Library:CreateSidebar(config: { parent: Instance? }): any
 		self.Subtitle,
 		9,
 		"TextMuted",
-		UDim2.new(1, -48, 0, 20),
-		UDim2.fromOffset(24, 42)
+		UDim2.new(1, -84, 0, 20),
+		UDim2.fromOffset(60, 42)
 	)
 	local navPanel = frame("NavigationPanel", target, UDim2.new(1, -24, 0, 0))
 	self.NavigationPanel = navPanel
@@ -1862,10 +1872,12 @@ function Library:_ApplyLayout()
 	self.Content.Position = UDim2.fromOffset(dimensions.SidebarWidth, 0)
 	if self.BrandHeader then
 		self.BrandHeader.Size = UDim2.new(1, 0, 0, dimensions.HeaderHeight)
-		self.BrandTitle.Position = UDim2.fromOffset(self.Compact and 4 or 24, self.Compact and 17 or 10)
-		self.BrandTitle.Size = UDim2.new(1, self.Compact and -8 or -48, 0, 30)
+		self.BrandLogo.Size = if self.Compact then UDim2.fromOffset(20, 20) else UDim2.fromOffset(28, 28)
+		self.BrandLogo.Position = if self.Compact then UDim2.new(0, 12, 0.5, -10) else UDim2.new(0, 24, 0.5, -14)
+		self.BrandTitle.Position = UDim2.fromOffset(self.Compact and 38 or 60, self.Compact and 15 or 10)
+		self.BrandTitle.Size = UDim2.new(1, self.Compact and -46 or -84, 0, 30)
 		self.BrandTitle.TextSize = (self.Compact and 11 or 14) * Theme.Sizes.FontScale
-		self.BrandTitle.TextXAlignment = self.Compact and Enum.TextXAlignment.Center or Enum.TextXAlignment.Left
+		self.BrandTitle.TextXAlignment = Enum.TextXAlignment.Left
 		self.BrandSubtitle.Visible = not self.Compact
 		local navInset = if self.Compact then 8 else 12
 		local navHeight = 16 + (#self._tabs + 1) * dimensions.TabHeight + #self._tabs * 4
@@ -3638,14 +3650,15 @@ function Library:_InitOverlays()
 	h.bar:SetAttribute("LocaleExcluded", true)
 	h.brand =
 		frame("Brand", h.bar, UDim2.fromOffset(keyWidth("Lunar", 10) + 24, overlayHeight), UDim2.fromOffset(10, 0))
-	local mark = frame("LunarMark", h.brand, UDim2.fromOffset(12, 12), UDim2.new(0, 0, 0.5, -6))
-	mark.BackgroundTransparency = 0
-	paint(mark, "BackgroundColor3", "Accent")
-	corner(mark, 6)
-	local cutout = frame("Cutout", mark, UDim2.fromOffset(9, 9), UDim2.fromOffset(5, -2))
-	cutout.BackgroundTransparency = 0
-	paint(cutout, "BackgroundColor3", "Popover")
-	corner(cutout, 5)
+	create("ImageLabel", {
+		Name = "LunarMark",
+		Parent = h.brand,
+		Size = UDim2.fromOffset(14, 14),
+		Position = UDim2.new(0, 0, 0.5, -7),
+		BackgroundTransparency = 1,
+		Image = LunarLogo,
+		ScaleType = Enum.ScaleType.Fit,
+	})
 	local brandText = label(h.brand, "Caption", "Lunar", 10, "Text", UDim2.new(1, -18, 1, 0), UDim2.fromOffset(18, 0))
 	brandText.Font = Enum.Font.GothamBold
 	h.segments, h.dividers, h.units, h.metricWidths = {}, {}, {}, {}
