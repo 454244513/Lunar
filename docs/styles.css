@@ -46,6 +46,8 @@ li + li { margin-top: .5rem; }
 }
 .top-links { display: flex; align-items: center; gap: clamp(.65rem, 3vw, 1.75rem); white-space: nowrap; }
 .top-links a { color: var(--muted); font-size: var(--small); text-decoration: none; }
+.top-links .discord-link { display: inline-flex; align-items: center; gap: .35rem; }
+.discord-link img { flex: none; }
 .top-links a:hover, .sidebar a:hover, .outline a:hover { color: var(--accent); }
 .layout {
   display: grid; grid-template-columns: 13rem minmax(0, 47rem) minmax(9rem, 12rem);
@@ -116,7 +118,6 @@ tr:last-child td { border: 0; }
 @media (max-width: 640px) {
   :root { --header: 3.5rem; }
   .layout { padding-inline: 1rem; }
-  .top-links { display: none; }
   .sidebar { position: static; max-height: min(28rem, calc(100dvh - var(--header) - 2rem)); padding-bottom: .7rem; border-bottom: 1px solid var(--rule); }
   .js .menu-toggle { display: block; }
   .js .sidebar:not(.is-open) { display: none; }
@@ -176,7 +177,8 @@ tr:last-child td { border: 0; }
 }
 @media (max-width: 760px) {
   .mast-inner { display: flex; justify-content: space-between; gap: .7rem; }
-  .top-links, .search-trigger kbd { display: none; }
+  .top-links > :not(.discord-link), .discord-link span, .search-trigger kbd { display: none; }
+  .top-links .discord-link { display: grid; place-items: center; width: 2.25rem; height: 2.25rem; }
   .search-trigger { margin-left: auto; }
   .js .menu-toggle { display: block; }
   .layout { display: block; padding-top: 1.25rem; }
@@ -195,6 +197,7 @@ tr:last-child td { border: 0; }
   .page-copy { margin-top: .1rem; }
 }
 @media (max-width: 390px) {
+  .mast-inner { gap: .45rem; }
   .search-trigger span:not(.search-icon) { font-size: 0; }
   .search-trigger { padding: .5rem .55rem; }
 }
