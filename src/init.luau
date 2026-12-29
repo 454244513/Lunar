@@ -143,7 +143,7 @@ local Theme = {
 table.freeze(Theme)
 local windows = setmetatable({}, { __mode = "k" })
 local DefaultTheme = "Dark"
-local LunarLogo = "rbxassetid://127329347910657"
+local LunarLogo = "rbxassetid://72715500995356"
 local Palettes: { [string]: { [string]: Color3 } } = {
 	Dark = Theme.Colors,
 	Light = table.freeze({
