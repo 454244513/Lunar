@@ -4,10 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Lunar | Roblox UI library</title>
-  <meta name="description" content="Build Roblox interfaces in Luau with Lunar. Try the controls, switch themes, and run the UI demo.">
+  <meta name="description" content="Build Roblox interfaces in Luau with Lunar. Browse the documentation and run the UI demo.">
   <meta name="theme-color" content="#04060b">
   <link rel="icon" type="image/png" sizes="64x64" href="assets/lunar-favicon.png">
-  <link rel="preload" as="font" type="font/woff2" href="assets/manrope.woff2" crossorigin>
   <link rel="stylesheet" href="home.css">
   <script src="home.js" defer></script>
 </head>
@@ -31,90 +30,6 @@
       <h1 id="title">Lunar</h1>
       <p>Build Roblox interfaces in Luau with customizable controls, themes, and saved profiles.</p>
       <a class="start" href="getting-started.html">Get started <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
-    </section>
-
-    <section class="stage" aria-label="Interactive Lunar preview">
-      <noscript><a href="overview.html"><img src="assets/lunar-preview.png" width="768" height="564" alt="Explore the Lunar control gallery in the documentation"></a></noscript>
-      <form id="preview" hidden>
-        <div class="rail">
-          <div class="identity"><img src="assets/lunar-moon.png" width="23" height="23" alt="">Lunar</div>
-          <div class="tabs" aria-label="Preview pages" role="group">
-            <button type="button" aria-controls="controls" aria-pressed="true">
-              <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 7h4m4 0h10M3 17h10m4 0h4"/><circle cx="9" cy="7" r="2.3"/><circle cx="15" cy="17" r="2.3"/></svg>
-              Controls
-            </button>
-            <button type="button" aria-controls="themes" aria-pressed="false">
-              <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18c4 0-2-6 3-6h2a4 4 0 0 0 4-4c0-4-4-8-9-8Z"/><circle cx="7.5" cy="11" r=".8"/><circle cx="11" cy="7.6" r=".8"/><circle cx="16" cy="9" r=".8"/></svg>
-              Themes
-            </button>
-            <button type="button" aria-controls="feedback" aria-pressed="false">
-              <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 11a7 7 0 0 1 14 0q0 4 2 6H3q2-2 2-6Zm5 9q2 2 4 0"/></svg>
-              Feedback
-            </button>
-          </div>
-          <a class="demo" href="getting-started.html#first-window">Run the UI demo <span aria-hidden="true">↗</span></a>
-        </div>
-        <div class="workspace">
-          <div class="bar">
-            <h2>Control gallery</h2>
-            <button type="reset"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4v6h6M4 10a8 8 0 1 1 1 7"/></svg>Reset</button>
-          </div>
-          <div id="controls" class="panel" data-title="Control gallery">
-            <div class="group">
-              <h3>Inputs</h3>
-              <label>Effects <input type="checkbox" role="switch" id="effects" checked></label>
-              <label for="power">Intensity <output for="power" id="percent">75%</output></label>
-              <input type="range" id="power" min="0" max="100" value="75">
-              <label>Effect <select id="mode"><option>Breathing</option><option>Pulse</option><option>Steady</option></select></label>
-            </div>
-            <div class="group">
-              <h3>Stats and appearance</h3>
-              <div class="stat">Current intensity <strong id="level">75%</strong></div>
-              <label>Theme <select id="theme"><option>Dark</option><option>Light</option><option>Cobalt</option><option>Ember</option></select></label>
-              <label>Soft shadows <input type="checkbox" role="switch" id="shadow" checked></label>
-              <button type="button" class="action" id="show">Show notification</button>
-            </div>
-          </div>
-          <div id="themes" class="panel" data-title="Themes" hidden>
-            <div class="group">
-              <h3>Built-in themes</h3>
-              <div class="palettes">
-                <label><input type="radio" name="palette" value="Dark" checked>Dark</label>
-                <label><input type="radio" name="palette" value="Light">Light</label>
-                <label><input type="radio" name="palette" value="Cobalt">Cobalt</label>
-                <label><input type="radio" name="palette" value="Ember">Ember</label>
-              </div>
-            </div>
-            <div class="group">
-              <h3>Custom colors</h3>
-              <label>Accent <input id="accent" type="color" value="#75aafb"></label>
-              <label>Window <input id="background" type="color" value="#12151a"></label>
-              <a class="guide" href="themes.html#custom">Define a theme →</a>
-            </div>
-          </div>
-          <div id="feedback" class="panel" data-title="Feedback" hidden>
-            <div class="group">
-              <h3>Notifications</h3>
-              <label for="message">Message</label>
-              <input type="text" id="message" maxlength="80" value="Profile saved.">
-              <button type="button" class="action" id="notify">Show notification</button>
-              <a class="guide" href="notifications.html">Notification guide →</a>
-            </div>
-            <div class="group">
-              <h3>Popups</h3>
-              <p>Ask for confirmation before resetting the preview.</p>
-              <button type="button" class="action" id="open-dialog">Open dialog</button>
-              <a class="guide" href="popups.html">Popup guide →</a>
-            </div>
-          </div>
-        </div>
-        <div role="status" id="toast" hidden></div>
-        <dialog aria-labelledby="confirm-title">
-          <h3 id="confirm-title">Restore defaults?</h3>
-          <p>This resets the preview controls.</p>
-          <div><button type="button" class="action" id="cancel" autofocus>Cancel</button><button class="action" type="reset">Confirm</button></div>
-        </dialog>
-      </form>
     </section>
   </main>
 </div>
