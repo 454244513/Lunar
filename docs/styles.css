@@ -36,14 +36,13 @@ li + li { margin-top: .5rem; }
   padding: .5rem clamp(1rem, 4vw, 3.5rem);
 }
 .brand {
-  display: inline-flex; align-items: center; gap: .55rem; color: var(--ink);
+  display: inline-flex; align-items: center; gap: .45rem; color: var(--ink);
   font-size: 1.55rem; line-height: 1.1; letter-spacing: -.045em;
   font-weight: 720; text-decoration: none; white-space: nowrap;
 }
 .brand > span:last-child { color: var(--muted); font-size: var(--small); font-weight: 600; letter-spacing: 0; }
 .moon {
-  width: 1.1rem; height: 1.1rem; flex: 0 0 auto; border-radius: 50%;
-  background: radial-gradient(circle at 85% 30%, var(--paper) 0 44%, var(--accent) 47%);
+  width: 28px; height: 28px; flex: 0 0 auto; object-fit: contain;
 }
 .top-links { display: flex; align-items: center; gap: clamp(.65rem, 3vw, 1.75rem); white-space: nowrap; }
 .top-links a { color: var(--muted); font-size: var(--small); text-decoration: none; }
