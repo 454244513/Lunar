@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Choose a color and adjust its transparency.">
+  <title>Color pickers | Lunar Docs</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="search-index.js" defer></script>
+  <script src="docs.js" defer></script>
+</head>
+<body class="article">
+<a class="skip" href="#main">Skip to content</a>
+<header class="masthead"><div class="mast-inner">
+  <a class="brand" href="index.html"><span class="moon" aria-hidden="true"></span>Lunar <span>Docs</span></a>
+  <button type="button" class="search-trigger" aria-haspopup="dialog"><span class="search-icon" aria-hidden="true"></span><span>Search docs</span><kbd>/</kbd></button>
+  <nav class="top-links" aria-label="Quick links"><a href="getting-started.html">Quickstart</a></nav>
+  <button type="button" class="menu-toggle" aria-controls="docs-menu" aria-expanded="false">Menu</button>
+</div></header>
+<div class="layout">
+  <nav id="docs-menu" class="sidebar" aria-label="Documentation">
+    <div class="nav-group"><p>Get started</p>
+      <a href="index.html">Overview</a>
+      <a href="getting-started.html">Quickstart</a>
+    </div>
+    <div class="nav-group"><p>Layout</p>
+      <a href="windows.html">Windows</a>
+      <a href="tabs.html">Tabs</a>
+      <a href="groups.html">Groups</a>
+    </div>
+    <div class="nav-group"><p>Controls</p>
+      <a href="buttons.html">Buttons</a>
+      <a href="toggles.html">Toggles</a>
+      <a href="sliders.html">Sliders</a>
+      <a href="dropdowns.html">Dropdowns</a>
+      <a href="inputs.html">Inputs</a>
+      <a href="color-pickers.html" aria-current="page">Color pickers</a>
+    </div>
+    <div class="nav-group"><p>Display</p>
+      <a href="stats.html">Stats</a>
+      <a href="text.html">Text</a>
+      <a href="tags.html">Tags</a>
+      <a href="dividers.html">Dividers</a>
+    </div>
+    <div class="nav-group"><p>Feedback</p>
+      <a href="notifications.html">Notifications</a>
+      <a href="popups.html">Popups</a>
+    </div>
+    <div class="nav-group"><p>Configuration</p>
+      <a href="icons.html">Icons</a>
+      <a href="themes.html">Themes</a>
+      <a href="saving.html">Saving</a>
+      <a href="localization.html">Localization</a>
+    </div>
+  </nav>
+  <main id="main">
+    <h1>Color pickers</h1>
+    <p class="intro">Choose a color and adjust its transparency.</p>
+    <section id="create">
+      <h2>Use CreateColorpicker</h2>
+      <pre><code class="language-lua">local color = window:CreateColorpicker({
+    parent = group,
+    text = "Accent",
+    default = Color3.fromRGB(51, 153, 255),
+    transparency = 0.2,
+    callback = function(value, transparency)
+        print(value, transparency)
+    end,
+})</code></pre>
+    </section>
+    <section id="multiple">
+      <h2>Multiple color swatches</h2>
+      <p>Pass <code>colors</code> with one to eight entries. Each entry needs a unique <code>id</code> and a <code>default</code> color. Use <code>text</code> to label a swatch and <code>transparency</code> to set its initial transparency.</p>
+      <pre><code class="language-lua">local palette = window:CreateColorpicker({
+    parent = group,
+    text = "Palette",
+    colors = {
+        { id = "accent", default = Color3.fromRGB(51, 153, 255) },
+        { id = "fill", default = Color3.fromRGB(123, 214, 178), transparency = 0.35 },
+    },
+    callback = function(color, transparency, id)
+        print(id, color, transparency)
+    end,
+})
+palette:SelectColor("fill")
+palette:SetTransparency(0.5, true)</code></pre>
+      <p>The first entry is selected initially. <code>SelectColor(id)</code> changes the selection. <code>Set</code> and <code>SetTransparency</code> then update the selected swatch.</p>
+    </section>
+    <section id="configuration">
+      <h2>Configuration</h2>
+      <dl class="fields"><div><dt><code>parent</code> <span>Instance</span></dt><dd>The group or column that contains the picker.</dd></div>
+<div><dt><code>text</code> <span>string</span></dt><dd>The picker label.</dd></div>
+<div><dt><code>default</code> <span>Color3</span></dt><dd>The initial color for a single-color picker.</dd></div>
+<div><dt><code>transparency</code> <span>number, optional</span></dt><dd>A value from 0 for opaque to 1 for transparent.</dd></div>
+<div><dt><code>callback</code> <span>function, optional</span></dt><dd>Receives the color and transparency, followed by the swatch ID for a multi-color picker.</dd></div></dl>
+    </section>
+    <section id="methods">
+      <h2>Working with the result</h2>
+      <p>Use <code>color:Set(value, notify?)</code> to change the color and <code>color:SetTransparency(value, notify?)</code> to change transparency.</p>
+    </section>
+    <footer class="pager"><a href="stats.html">Next: Stats <span aria-hidden="true">→</span></a></footer>
+  </main>
+  <nav class="outline" aria-label="On this page"><p>On this page</p><a href="#create">Use CreateColorpicker</a><a href="#multiple">Multiple color swatches</a><a href="#configuration">Configuration</a><a href="#methods">Working with the result</a></nav>
+</div>
+</body>
+</html>

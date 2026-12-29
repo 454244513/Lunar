@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Choose a built-in theme or override individual colors for your window.">
+  <title>Themes | Lunar Docs</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="search-index.js" defer></script>
+  <script src="docs.js" defer></script>
+</head>
+<body class="article">
+<a class="skip" href="#main">Skip to content</a>
+<header class="masthead"><div class="mast-inner">
+  <a class="brand" href="index.html"><span class="moon" aria-hidden="true"></span>Lunar <span>Docs</span></a>
+  <button type="button" class="search-trigger" aria-haspopup="dialog"><span class="search-icon" aria-hidden="true"></span><span>Search docs</span><kbd>/</kbd></button>
+  <nav class="top-links" aria-label="Quick links"><a href="getting-started.html">Quickstart</a></nav>
+  <button type="button" class="menu-toggle" aria-controls="docs-menu" aria-expanded="false">Menu</button>
+</div></header>
+<div class="layout">
+  <nav id="docs-menu" class="sidebar" aria-label="Documentation">
+    <div class="nav-group"><p>Get started</p>
+      <a href="index.html">Overview</a>
+      <a href="getting-started.html">Quickstart</a>
+    </div>
+    <div class="nav-group"><p>Layout</p>
+      <a href="windows.html">Windows</a>
+      <a href="tabs.html">Tabs</a>
+      <a href="groups.html">Groups</a>
+    </div>
+    <div class="nav-group"><p>Controls</p>
+      <a href="buttons.html">Buttons</a>
+      <a href="toggles.html">Toggles</a>
+      <a href="sliders.html">Sliders</a>
+      <a href="dropdowns.html">Dropdowns</a>
+      <a href="inputs.html">Inputs</a>
+      <a href="color-pickers.html">Color pickers</a>
+    </div>
+    <div class="nav-group"><p>Display</p>
+      <a href="stats.html">Stats</a>
+      <a href="text.html">Text</a>
+      <a href="tags.html">Tags</a>
+      <a href="dividers.html">Dividers</a>
+    </div>
+    <div class="nav-group"><p>Feedback</p>
+      <a href="notifications.html">Notifications</a>
+      <a href="popups.html">Popups</a>
+    </div>
+    <div class="nav-group"><p>Configuration</p>
+      <a href="icons.html">Icons</a>
+      <a href="themes.html" aria-current="page">Themes</a>
+      <a href="saving.html">Saving</a>
+      <a href="localization.html">Localization</a>
+    </div>
+  </nav>
+  <main id="main">
+    <h1>Customize the window palette</h1>
+    <p class="intro">Choose a built-in theme or override individual colors for your window.</p>
+    <section id="built-in">
+      <h2>Switch themes</h2>
+      <p>Lunar defaults to <code>Dark</code>. It also includes <code>Light</code>, <code>Cobalt</code>, and <code>Ember</code>.</p><pre><code class="language-lua">local window = Lunar:CreateWindow({ title = "Lunar", theme = "Cobalt" })
+window:ChangeTheme("Ember")</code></pre>
+    </section>
+    <section id="custom">
+      <h2>Define a custom theme</h2>
+      <p>Pass named palettes in <code>themes</code>. Each palette inherits its unspecified colors from <code>Dark</code>. Use <code>GetThemeColors()</code> to inspect all color keys in the active palette.</p><pre><code class="language-lua">local window = Lunar:CreateWindow({
+    title = "Lunar",
+    themes = {
+        Violet = {
+            Accent = Color3.fromRGB(183, 154, 255),
+            Background = Color3.fromRGB(29, 24, 43),
+        },
+    },
+    theme = "Violet",
+})</code></pre><p>To use a single custom palette, pass its color table directly as <code>theme</code>. It appears as <code>Custom</code> in the menu. Use <code>RegisterTheme(name, colors, base?)</code> to register a theme at runtime and optionally inherit from a different palette.</p><div class="note"><strong>When loading a saved profile</strong><p>Register saved custom themes through <code>themes</code> during window creation so their names are available when the profile loads.</p></div>
+    </section>
+    <footer class="pager"><a href="saving.html">Next: Saving <span aria-hidden="true">→</span></a></footer>
+  </main>
+  <nav class="outline" aria-label="On this page"><p>On this page</p><a href="#built-in">Switch themes</a><a href="#custom">Define a custom theme</a></nav>
+</div>
+</body>
+</html>

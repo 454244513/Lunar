@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Divide a window into sections with independent columns.">
+  <title>Tabs | Lunar Docs</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="search-index.js" defer></script>
+  <script src="docs.js" defer></script>
+</head>
+<body class="article">
+<a class="skip" href="#main">Skip to content</a>
+<header class="masthead"><div class="mast-inner">
+  <a class="brand" href="index.html"><span class="moon" aria-hidden="true"></span>Lunar <span>Docs</span></a>
+  <button type="button" class="search-trigger" aria-haspopup="dialog"><span class="search-icon" aria-hidden="true"></span><span>Search docs</span><kbd>/</kbd></button>
+  <nav class="top-links" aria-label="Quick links"><a href="getting-started.html">Quickstart</a></nav>
+  <button type="button" class="menu-toggle" aria-controls="docs-menu" aria-expanded="false">Menu</button>
+</div></header>
+<div class="layout">
+  <nav id="docs-menu" class="sidebar" aria-label="Documentation">
+    <div class="nav-group"><p>Get started</p>
+      <a href="index.html">Overview</a>
+      <a href="getting-started.html">Quickstart</a>
+    </div>
+    <div class="nav-group"><p>Layout</p>
+      <a href="windows.html">Windows</a>
+      <a href="tabs.html" aria-current="page">Tabs</a>
+      <a href="groups.html">Groups</a>
+    </div>
+    <div class="nav-group"><p>Controls</p>
+      <a href="buttons.html">Buttons</a>
+      <a href="toggles.html">Toggles</a>
+      <a href="sliders.html">Sliders</a>
+      <a href="dropdowns.html">Dropdowns</a>
+      <a href="inputs.html">Inputs</a>
+      <a href="color-pickers.html">Color pickers</a>
+    </div>
+    <div class="nav-group"><p>Display</p>
+      <a href="stats.html">Stats</a>
+      <a href="text.html">Text</a>
+      <a href="tags.html">Tags</a>
+      <a href="dividers.html">Dividers</a>
+    </div>
+    <div class="nav-group"><p>Feedback</p>
+      <a href="notifications.html">Notifications</a>
+      <a href="popups.html">Popups</a>
+    </div>
+    <div class="nav-group"><p>Configuration</p>
+      <a href="icons.html">Icons</a>
+      <a href="themes.html">Themes</a>
+      <a href="saving.html">Saving</a>
+      <a href="localization.html">Localization</a>
+    </div>
+  </nav>
+  <main id="main">
+    <h1>Tabs</h1>
+    <p class="intro">Divide a window into sections with independent columns.</p>
+    <section id="create">
+      <h2>Create a tab</h2>
+      <pre><code class="language-lua">local tab = window:CreateTab({
+    name = "General",
+    icon = "house",
+})
+window:SelectTab(tab.Name)</code></pre><p><code>AddTab</code> accepts the same arguments. Use a unique name for each tab.</p>
+    </section>
+    <section id="configuration">
+      <h2>Configuration</h2>
+      <dl class="fields"><div><dt><code>name</code> <span>string</span></dt><dd>The unique label in the window navigation.</dd></div>
+<div><dt><code>icon</code> <span>number or string, optional</span></dt><dd>An <a href="icons.html">image asset or registered icon name</a>.</dd></div></dl>
+    </section>
+    <section id="columns">
+      <h2>Place content in columns</h2>
+      <p>Use <code>tab.MainColumn</code> or <code>tab.OtherColumn</code> as a parent. Insert a <a href="groups.html">group</a> for related controls, or place a control directly in either column.</p>
+    </section>
+    <footer class="pager"><a href="groups.html">Next: Groups <span aria-hidden="true">→</span></a></footer>
+  </main>
+  <nav class="outline" aria-label="On this page"><p>On this page</p><a href="#create">Create a tab</a><a href="#configuration">Configuration</a><a href="#columns">Place content in columns</a></nav>
+</div>
+</body>
+</html>

@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Use a Roblox image asset directly or register a readable name for repeated use.">
+  <title>Icons | Lunar Docs</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="search-index.js" defer></script>
+  <script src="docs.js" defer></script>
+</head>
+<body class="article">
+<a class="skip" href="#main">Skip to content</a>
+<header class="masthead"><div class="mast-inner">
+  <a class="brand" href="index.html"><span class="moon" aria-hidden="true"></span>Lunar <span>Docs</span></a>
+  <button type="button" class="search-trigger" aria-haspopup="dialog"><span class="search-icon" aria-hidden="true"></span><span>Search docs</span><kbd>/</kbd></button>
+  <nav class="top-links" aria-label="Quick links"><a href="getting-started.html">Quickstart</a></nav>
+  <button type="button" class="menu-toggle" aria-controls="docs-menu" aria-expanded="false">Menu</button>
+</div></header>
+<div class="layout">
+  <nav id="docs-menu" class="sidebar" aria-label="Documentation">
+    <div class="nav-group"><p>Get started</p>
+      <a href="index.html">Overview</a>
+      <a href="getting-started.html">Quickstart</a>
+    </div>
+    <div class="nav-group"><p>Layout</p>
+      <a href="windows.html">Windows</a>
+      <a href="tabs.html">Tabs</a>
+      <a href="groups.html">Groups</a>
+    </div>
+    <div class="nav-group"><p>Controls</p>
+      <a href="buttons.html">Buttons</a>
+      <a href="toggles.html">Toggles</a>
+      <a href="sliders.html">Sliders</a>
+      <a href="dropdowns.html">Dropdowns</a>
+      <a href="inputs.html">Inputs</a>
+      <a href="color-pickers.html">Color pickers</a>
+    </div>
+    <div class="nav-group"><p>Display</p>
+      <a href="stats.html">Stats</a>
+      <a href="text.html">Text</a>
+      <a href="tags.html">Tags</a>
+      <a href="dividers.html">Dividers</a>
+    </div>
+    <div class="nav-group"><p>Feedback</p>
+      <a href="notifications.html">Notifications</a>
+      <a href="popups.html">Popups</a>
+    </div>
+    <div class="nav-group"><p>Configuration</p>
+      <a href="icons.html" aria-current="page">Icons</a>
+      <a href="themes.html">Themes</a>
+      <a href="saving.html">Saving</a>
+      <a href="localization.html">Localization</a>
+    </div>
+  </nav>
+  <main id="main">
+    <h1>Add icons to the interface</h1>
+    <p class="intro">Use a Roblox image asset directly or register a readable name for repeated use.</p>
+    <section id="asset">
+      <h2>Use an image asset</h2>
+      <pre><code class="language-lua">local tab = window:CreateTab({ name = "Home", icon = "house" })
+local group = window:CreateGroup({
+    parent = tab.MainColumn,
+    title = "Shortcuts",
+    icon = 93364949241311,
+})</code></pre><p>The <code>icon</code> field is available on tabs, groups, buttons, notifications, and dialogs. Built-in names include <code>house</code> and <code>lucide:house</code>.</p>
+    </section>
+    <section id="register">
+      <h2>Register named icons</h2>
+      <pre><code class="language-lua">Lunar:RegisterIcons("app", {
+    home = "rbxassetid://93364949241311",
+})
+window:CreateButton({
+    parent = group,
+    text = "Back to home",
+    icon = "app:home",
+    callback = function()
+        window:SelectTab("Home")
+    end,
+})</code></pre><p>Register numeric IDs, strings of digits, <code>rbxassetid://</code> URLs, or <code>rbxasset://</code> image paths. The target client must be able to access the asset.</p>
+    </section>
+    <footer class="pager"><a href="themes.html">Next: Themes <span aria-hidden="true">→</span></a></footer>
+  </main>
+  <nav class="outline" aria-label="On this page"><p>On this page</p><a href="#asset">Use an image asset</a><a href="#register">Register named icons</a></nav>
+</div>
+</body>
+</html>

@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Run the Lunar UI demo to try tagged controls, color palettes, themes, and dialogs.">
+  <title>Run the UI demo | Lunar Docs</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="search-index.js" defer></script>
+  <script src="docs.js" defer></script>
+</head>
+<body class="article">
+<a class="skip" href="#main">Skip to content</a>
+<header class="masthead"><div class="mast-inner">
+  <a class="brand" href="index.html"><span class="moon" aria-hidden="true"></span>Lunar <span>Docs</span></a>
+  <button type="button" class="search-trigger" aria-haspopup="dialog"><span class="search-icon" aria-hidden="true"></span><span>Search docs</span><kbd>/</kbd></button>
+  <nav class="top-links" aria-label="Quick links"><a href="getting-started.html">Quickstart</a></nav>
+  <button type="button" class="menu-toggle" aria-controls="docs-menu" aria-expanded="false">Menu</button>
+</div></header>
+<div class="layout">
+  <nav id="docs-menu" class="sidebar" aria-label="Documentation">
+    <div class="nav-group"><p>Get started</p>
+      <a href="index.html">Overview</a>
+      <a href="getting-started.html" aria-current="page">Quickstart</a>
+    </div>
+    <div class="nav-group"><p>Layout</p>
+      <a href="windows.html">Windows</a>
+      <a href="tabs.html">Tabs</a>
+      <a href="groups.html">Groups</a>
+    </div>
+    <div class="nav-group"><p>Controls</p>
+      <a href="buttons.html">Buttons</a>
+      <a href="toggles.html">Toggles</a>
+      <a href="sliders.html">Sliders</a>
+      <a href="dropdowns.html">Dropdowns</a>
+      <a href="inputs.html">Inputs</a>
+      <a href="color-pickers.html">Color pickers</a>
+    </div>
+    <div class="nav-group"><p>Display</p>
+      <a href="stats.html">Stats</a>
+      <a href="text.html">Text</a>
+      <a href="tags.html">Tags</a>
+      <a href="dividers.html">Dividers</a>
+    </div>
+    <div class="nav-group"><p>Feedback</p>
+      <a href="notifications.html">Notifications</a>
+      <a href="popups.html">Popups</a>
+    </div>
+    <div class="nav-group"><p>Configuration</p>
+      <a href="icons.html">Icons</a>
+      <a href="themes.html">Themes</a>
+      <a href="saving.html">Saving</a>
+      <a href="localization.html">Localization</a>
+    </div>
+  </nav>
+  <main id="main">
+    <h1>Run the UI demo</h1>
+    <p class="intro">Open the control gallery and try Lunar’s components in a working window.</p>
+    <section id="load">
+      <h2>Runtime requirements</h2>
+      <p>Use a compatible Roblox client host that provides <code>loadstring</code> and <code>gethui()</code>. The GitHub example also requires <code>game:HttpGet</code>.</p>
+    </section>
+    <section id="first-window">
+      <h2>Load the demo</h2>
+      <p>Run this snippet to load and open the control gallery from the GitHub main branch.</p>
+      <pre><code class="language-lua">local window = assert(loadstring(game:HttpGet(
+    "https://raw.githubusercontent.com/454244513/Lunar/main/examples/ui-demo.lua"
+)))()</code></pre>
+      <p>The demo returns the window. Call <code>window:Destroy()</code> when you’re finished.</p>
+    </section>
+    <section id="demo">
+      <h2>Run locally</h2>
+      <p>Place <code>src/init.luau</code> and <code>examples/ui-demo.lua</code> at those relative paths in the host’s file workspace. With <code>readfile</code>, run <code>assert(loadstring(readfile("examples/ui-demo.lua")))()</code>. You can also pass a loaded Lunar module as the demo’s first argument.</p>
+      <p>Try the <a href="toggles.html">tagged toggles</a>, <a href="sliders.html">sliders</a>, <a href="color-pickers.html#multiple">multi-color picker</a>, <a href="stats.html">live stats</a>, <a href="themes.html">themes</a>, <a href="notifications.html">notifications</a>, and <a href="popups.html">dialogs</a>.</p>
+      <p>Open Effect palette and scroll the swatch strip horizontally to reach Edge.</p>
+    </section>
+    <footer class="pager"><a href="windows.html">Next: Windows <span aria-hidden="true">→</span></a></footer>
+  </main>
+  <nav class="outline" aria-label="On this page"><p>On this page</p><a href="#load">Runtime requirements</a><a href="#first-window">Load the demo</a><a href="#demo">Run locally</a></nav>
+</div>
+</body>
+</html>

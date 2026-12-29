@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Persist named profiles or read and update control values during a session.">
+  <title>Saving | Lunar Docs</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="search-index.js" defer></script>
+  <script src="docs.js" defer></script>
+</head>
+<body class="article">
+<a class="skip" href="#main">Skip to content</a>
+<header class="masthead"><div class="mast-inner">
+  <a class="brand" href="index.html"><span class="moon" aria-hidden="true"></span>Lunar <span>Docs</span></a>
+  <button type="button" class="search-trigger" aria-haspopup="dialog"><span class="search-icon" aria-hidden="true"></span><span>Search docs</span><kbd>/</kbd></button>
+  <nav class="top-links" aria-label="Quick links"><a href="getting-started.html">Quickstart</a></nav>
+  <button type="button" class="menu-toggle" aria-controls="docs-menu" aria-expanded="false">Menu</button>
+</div></header>
+<div class="layout">
+  <nav id="docs-menu" class="sidebar" aria-label="Documentation">
+    <div class="nav-group"><p>Get started</p>
+      <a href="index.html">Overview</a>
+      <a href="getting-started.html">Quickstart</a>
+    </div>
+    <div class="nav-group"><p>Layout</p>
+      <a href="windows.html">Windows</a>
+      <a href="tabs.html">Tabs</a>
+      <a href="groups.html">Groups</a>
+    </div>
+    <div class="nav-group"><p>Controls</p>
+      <a href="buttons.html">Buttons</a>
+      <a href="toggles.html">Toggles</a>
+      <a href="sliders.html">Sliders</a>
+      <a href="dropdowns.html">Dropdowns</a>
+      <a href="inputs.html">Inputs</a>
+      <a href="color-pickers.html">Color pickers</a>
+    </div>
+    <div class="nav-group"><p>Display</p>
+      <a href="stats.html">Stats</a>
+      <a href="text.html">Text</a>
+      <a href="tags.html">Tags</a>
+      <a href="dividers.html">Dividers</a>
+    </div>
+    <div class="nav-group"><p>Feedback</p>
+      <a href="notifications.html">Notifications</a>
+      <a href="popups.html">Popups</a>
+    </div>
+    <div class="nav-group"><p>Configuration</p>
+      <a href="icons.html">Icons</a>
+      <a href="themes.html">Themes</a>
+      <a href="saving.html" aria-current="page">Saving</a>
+      <a href="localization.html">Localization</a>
+    </div>
+  </nav>
+  <main id="main">
+    <h1>Save and restore preferences</h1>
+    <p class="intro">Persist named profiles or read and update control values during a session.</p>
+    <section id="setup">
+      <h2>Configure saving</h2>
+      <pre><code class="language-lua">local window = Lunar:CreateWindow({
+    title = "Lunar",
+    configuration = {
+        fileName = "Preferences",
+        autoSave = true,
+        autoLoad = true,
+    },
+})</code></pre><p>The default path is <code>Lunar/Configs/&lt;window title&gt;/&lt;PlaceId&gt;</code>. Lunar replaces characters outside letters, digits, underscores, and hyphens in the title with underscores. Set <code>customFolder</code> or <code>folderName</code> to choose a different path.</p>
+    </section>
+    <section id="flags">
+      <h2>Read and write control values</h2>
+      <p>Set a stable <code>flag</code> on toggles, sliders, dropdowns, inputs, and color pickers. Without a flag, Lunar derives one from the tab, group, and control text. Set <code>persist = false</code> to exclude a control from configuration.</p><pre><code class="language-lua">window:CreateToggle({
+    parent = group,
+    text = "Show notices",
+    flag = "show-notices",
+    default = true,
+})
+
+print(window:Get("show-notices"))
+window.Flags["show-notices"] = false
+local ok, reason = window:Set("show-notices", true)
+if not ok then warn(reason) end</code></pre><p>Writing to <code>Flags</code> updates the UI and runs the control’s callback. <code>Get</code> returns <code>nil</code> for unknown flags and copies multiselect values. <code>Set</code> returns <code>false, reason</code> for unknown flags or invalid values. For a color picker, pass a <code>Color3</code> or a table with a hex <code>color</code> and numeric <code>transparency</code>.</p>
+    </section>
+    <section id="profiles">
+      <h2>Manage profiles</h2>
+      <div class="table-wrap"><table><thead><tr><th scope="col">Method</th><th scope="col">Use</th></tr></thead><tbody><tr><td><code>window:Save(name?)</code></td><td>Write the current state.</td></tr><tr><td><code>window:Load(name?)</code></td><td>Restore a profile.</td></tr><tr><td><code>window:ListConfigs()</code></td><td>List known profiles.</td></tr><tr><td><code>window:DeleteConfig(name?)</code></td><td>Delete a profile.</td></tr><tr><td><code>window:ResetDefaults()</code></td><td>Restore initial control values and schedule a write when autosave is enabled.</td></tr></tbody></table></div><p>Save, load, and delete return a success boolean and an optional error string.</p>
+    </section>
+    <section id="storage">
+      <h2>Supply file storage</h2>
+      <p>File persistence uses host file operations or an adapter passed as <code>configuration.storage</code>. Implement <code>isfile</code>, <code>readfile</code>, <code>writefile</code>, <code>isfolder</code>, <code>makefolder</code>, and <code>delfile</code>. Implement <code>listfiles</code> to let Lunar discover profiles from storage.</p><p>Without file storage, control values are still available during the session. Manual saves and loads return an error.</p>
+    </section>
+  </main>
+  <nav class="outline" aria-label="On this page"><p>On this page</p><a href="#setup">Configure saving</a><a href="#flags">Read and write control values</a><a href="#profiles">Manage profiles</a><a href="#storage">Supply file storage</a></nav>
+</div>
+</body>
+</html>
