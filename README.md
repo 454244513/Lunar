@@ -4,7 +4,7 @@ Lunar is a Roblox client UI library for windows, tabs, controls, notifications, 
 
 Lunar continues the Moon UI library in a standalone repository.
 
-[Online documentation](https://454244513.github.io/Lunar/) · [Quickstart](https://454244513.github.io/Lunar/getting-started.html)
+[Homepage](https://454244513.github.io/Lunar/) · [Documentation](https://454244513.github.io/Lunar/overview.html) · [Quickstart](https://454244513.github.io/Lunar/getting-started.html)
 
 | Path | Purpose |
 | --- | --- |
@@ -42,4 +42,4 @@ For local use, place `src/init.luau` and `examples/ui-demo.lua` at those paths i
 
 ## Documentation
 
-Read the [Lunar documentation](https://454244513.github.io/Lunar/) on GitHub Pages for the quickstart, component examples, and configuration guides. For offline browsing, open [docs/index.html](docs/index.html) from a local checkout.
+Read the [Lunar documentation](https://454244513.github.io/Lunar/overview.html) on GitHub Pages for the quickstart, component examples, and configuration guides. For offline browsing, open [docs/overview.html](docs/overview.html) from a local checkout.
