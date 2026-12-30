@@ -213,14 +213,14 @@ function Library:CreateSidebar(config: { parent: Instance? }): any
 	self.BrandLogo = create("ImageLabel", {
 		Name = "LunarMark",
 		Parent = self.BrandHeader,
-		Size = UDim2.fromOffset(28, 28),
-		Position = UDim2.new(0, 24, 0.5, -14),
+		Size = UDim2.fromOffset(48, 48),
+		Position = UDim2.new(0, 14, 0.5, -24),
 		BackgroundTransparency = 1,
 		Image = LunarLogo,
 		ScaleType = Enum.ScaleType.Fit,
 	})
 	self.BrandTitle =
-		label(self.BrandHeader, "Title", self.Title, 14, "Text", UDim2.new(1, -84, 0, 30), UDim2.fromOffset(60, 10))
+		label(self.BrandHeader, "Title", self.Title, 14, "Text", UDim2.new(1, -80, 0, 30), UDim2.fromOffset(68, 10))
 	self.BrandTitle.Font = Enum.Font.GothamMedium
 	self.BrandSubtitle = label(
 		self.BrandHeader,
@@ -228,8 +228,8 @@ function Library:CreateSidebar(config: { parent: Instance? }): any
 		self.Subtitle,
 		9,
 		"TextMuted",
-		UDim2.new(1, -84, 0, 20),
-		UDim2.fromOffset(60, 42)
+		UDim2.new(1, -80, 0, 20),
+		UDim2.fromOffset(68, 42)
 	)
 	local navPanel = frame("NavigationPanel", target, UDim2.new(1, -24, 0, 0))
 	self.NavigationPanel = navPanel
@@ -500,12 +500,14 @@ function Library:_ApplyLayout()
 	self.Content.Position = UDim2.fromOffset(dimensions.SidebarWidth, 0)
 	if self.BrandHeader then
 		self.BrandHeader.Size = UDim2.new(1, 0, 0, dimensions.HeaderHeight)
-		self.BrandLogo.Size = if self.Compact then UDim2.fromOffset(20, 20) else UDim2.fromOffset(28, 28)
-		self.BrandLogo.Position = if self.Compact then UDim2.new(0, 12, 0.5, -10) else UDim2.new(0, 24, 0.5, -14)
-		self.BrandTitle.Position = UDim2.fromOffset(self.Compact and 38 or 60, self.Compact and 15 or 10)
-		self.BrandTitle.Size = UDim2.new(1, self.Compact and -46 or -84, 0, 30)
+		self.BrandLogo.Size = if self.Compact then UDim2.fromOffset(34, 34) else UDim2.fromOffset(48, 48)
+		self.BrandLogo.Position = if self.Compact then UDim2.new(0, 8, 0.5, -17) else UDim2.new(0, 14, 0.5, -24)
+		self.BrandTitle.Position = UDim2.fromOffset(self.Compact and 46 or 68, self.Compact and 15 or 10)
+		self.BrandTitle.Size = UDim2.new(1, self.Compact and -54 or -80, 0, 30)
 		self.BrandTitle.TextSize = (self.Compact and 11 or 14) * Theme.Sizes.FontScale
 		self.BrandTitle.TextXAlignment = Enum.TextXAlignment.Left
+		self.BrandSubtitle.Position = UDim2.fromOffset(68, 42)
+		self.BrandSubtitle.Size = UDim2.new(1, -80, 0, 20)
 		self.BrandSubtitle.Visible = not self.Compact
 		local navInset = if self.Compact then 8 else 12
 		local navHeight = 16 + (#self._tabs + 1) * dimensions.TabHeight + #self._tabs * 4

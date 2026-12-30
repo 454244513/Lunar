@@ -1087,18 +1087,22 @@ function Library:_InitOverlays()
 	h.bar.BackgroundTransparency = 0.08
 	h.panels, h.positions = {}, {}
 	h.bar:SetAttribute("LocaleExcluded", true)
-	h.brand =
-		frame("Brand", h.bar, UDim2.fromOffset(keyWidth("Lunar", 10) + 24, overlayHeight), UDim2.fromOffset(10, 0))
+	h.brand = frame(
+		"Brand",
+		h.bar,
+		UDim2.fromOffset(keyWidth("Lunar", 10, Enum.Font.GothamBold) + 32, overlayHeight),
+		UDim2.fromOffset(8, 0)
+	)
 	create("ImageLabel", {
 		Name = "LunarMark",
 		Parent = h.brand,
-		Size = UDim2.fromOffset(14, 14),
-		Position = UDim2.new(0, 0, 0.5, -7),
+		Size = UDim2.fromOffset(26, 26),
+		Position = UDim2.new(0, 0, 0.5, -13),
 		BackgroundTransparency = 1,
 		Image = LunarLogo,
 		ScaleType = Enum.ScaleType.Fit,
 	})
-	local brandText = label(h.brand, "Caption", "Lunar", 10, "Text", UDim2.new(1, -18, 1, 0), UDim2.fromOffset(18, 0))
+	local brandText = label(h.brand, "Caption", "Lunar", 10, "Text", UDim2.new(1, -26, 1, 0), UDim2.fromOffset(26, 0))
 	brandText.Font = Enum.Font.GothamBold
 	h.segments, h.dividers, h.units, h.metricWidths = {}, {}, {}, {}
 	for _, id in metricOrder do
