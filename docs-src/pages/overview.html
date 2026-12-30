@@ -1,0 +1,118 @@
+<h1>Lunar UI</h1>
+<p class="intro">Build Roblox client interfaces with windows, controls, themes, and saved preferences.</p>
+<section id="start">
+  <h2>Build an interface</h2>
+  <a class="window-screenshot" href="assets/lunar-preview.png"><img src="assets/lunar-preview.png" width="768" height="564" alt="Lunar control gallery in Roblox Studio with an intensity stat, status tags, and a divider"></a>
+  <p>The example below combines controls with <a href="stats.html">stats</a>, <a href="tags.html">tags</a>, and <a href="dividers.html">dividers</a>. See the <a href="getting-started.html">quickstart</a> for runtime requirements.</p>
+</section>
+<section id="loader">
+  <h2>Load Lunar</h2>
+  <div class="loader-example">
+<fieldset class="loader-tabs"><legend class="sr-only">Source loader</legend>
+<label><input name="loader" type="radio" value="remote" checked>Remote</label>
+<label><input name="loader" type="radio" value="local">Local</label>
+</fieldset>
+<template class="local">local loadLunar = assert(loadstring(readfile(&quot;src/init.luau&quot;)))
+local Lunar = loadLunar()</template>
+<template class="remote">local source = game:HttpGet(
+&quot;https://raw.githubusercontent.com/454244513/Lunar/main/src/init.luau&quot;
+)
+local Lunar = assert(loadstring(source))()</template>
+<template class="snippet">local window = Lunar:CreateWindow({
+title = &quot;Lunar&quot;,
+anonymous = true,
+configuration = { autoSave = false, autoLoad = false },
+})
+local tab = window:CreateTab({ name = &quot;General&quot; })
+local group = window:CreateGroup({
+parent = tab.MainColumn,
+title = &quot;Preferences&quot;,
+})
+window:CreateToggle({
+parent = group,
+text = &quot;Enable effects&quot;,
+default = true,
+})
+local intensity = window:CreateStat({
+parent = group,
+text = &quot;Current intensity&quot;,
+default = 60,
+suffix = &quot;%&quot;,
+display = &quot;change&quot;,
+})
+intensity:Set(75)
+window:CreateSlider({
+parent = group,
+text = &quot;Intensity&quot;,
+min = 0,
+max = 100,
+default = 75,
+callback = function(value)
+    intensity:Set(value)
+end,
+})
+window:CreateDivider({ parent = group })
+window:CreateTag({ parent = group, text = &quot;Preview&quot; })
+window:CreateDropdown({
+parent = group,
+text = &quot;Mode&quot;,
+options = { &quot;Pulse&quot;, &quot;Steady&quot;, &quot;Breathing&quot; },
+default = &quot;Pulse&quot;,
+})
+window:SelectTab(tab.Name)
+window:SetVisible(true)</template>
+<p class="loader-note">Requires game:HttpGet to load Lunar from the GitHub main branch.</p>
+<pre><code class="language-lua">local source = game:HttpGet(
+&quot;https://raw.githubusercontent.com/454244513/Lunar/main/src/init.luau&quot;
+)
+local Lunar = assert(loadstring(source))()
+
+local window = Lunar:CreateWindow({
+title = &quot;Lunar&quot;,
+anonymous = true,
+configuration = { autoSave = false, autoLoad = false },
+})
+local tab = window:CreateTab({ name = &quot;General&quot; })
+local group = window:CreateGroup({
+parent = tab.MainColumn,
+title = &quot;Preferences&quot;,
+})
+window:CreateToggle({
+parent = group,
+text = &quot;Enable effects&quot;,
+default = true,
+})
+local intensity = window:CreateStat({
+parent = group,
+text = &quot;Current intensity&quot;,
+default = 60,
+suffix = &quot;%&quot;,
+display = &quot;change&quot;,
+})
+intensity:Set(75)
+window:CreateSlider({
+parent = group,
+text = &quot;Intensity&quot;,
+min = 0,
+max = 100,
+default = 75,
+callback = function(value)
+    intensity:Set(value)
+end,
+})
+window:CreateDivider({ parent = group })
+window:CreateTag({ parent = group, text = &quot;Preview&quot; })
+window:CreateDropdown({
+parent = group,
+text = &quot;Mode&quot;,
+options = { &quot;Pulse&quot;, &quot;Steady&quot;, &quot;Breathing&quot; },
+default = &quot;Pulse&quot;,
+})
+window:SelectTab(tab.Name)
+window:SetVisible(true)</code></pre>
+</div>
+</section>
+<section id="explore">
+  <h2>Explore the library</h2>
+  <div class="guide-list"><a href="groups.html"><strong>Groups</strong><span>Organize related controls inside a tab column.</span><span class="arrow" aria-hidden="true">↗</span></a><a href="icons.html"><strong>Icons</strong><span>Use Roblox image assets and register named icons.</span><span class="arrow" aria-hidden="true">↗</span></a><a href="themes.html"><strong>Themes</strong><span>Switch palettes and define your own colors.</span><span class="arrow" aria-hidden="true">↗</span></a><a href="saving.html"><strong>Saving</strong><span>Read live values and restore named profiles.</span><span class="arrow" aria-hidden="true">↗</span></a></div>
+</section>

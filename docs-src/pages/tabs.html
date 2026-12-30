@@ -1,0 +1,19 @@
+<h1>Tabs</h1>
+<p class="intro">Divide a window into sections with independent columns.</p>
+<section id="create">
+  <h2>Create a tab</h2>
+  <pre><code class="language-lua">local tab = window:CreateTab({
+name = "General",
+icon = "house",
+})
+window:SelectTab(tab.Name)</code></pre><p><code>AddTab</code> accepts the same arguments. Use a unique name for each tab.</p>
+</section>
+<section id="configuration">
+  <h2>Configuration</h2>
+  <dl class="fields"><div><dt><code>name</code> <span>string</span></dt><dd>The unique label in the window navigation.</dd></div>
+<div><dt><code>icon</code> <span>number or string, optional</span></dt><dd>An <a href="icons.html">image asset or registered icon name</a>.</dd></div></dl>
+</section>
+<section id="columns">
+  <h2>Place content in columns</h2>
+  <p>Use <code>tab.MainColumn</code> or <code>tab.OtherColumn</code> as a parent. Insert a <a href="groups.html">group</a> for related controls, or place a control directly in either column.</p>
+</section>

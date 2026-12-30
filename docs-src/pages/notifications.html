@@ -1,0 +1,23 @@
+<h1>Notifications</h1>
+<p class="intro">Show temporary feedback without interrupting the user.</p>
+<a class="window-screenshot" href="assets/notifications-preview.png"><img src="assets/notifications-preview.png" width="900" height="234" alt="Lunar notification in Roblox Studio"></a>
+<section id="create">
+  <h2>Show a notification</h2>
+  <pre><code class="language-lua">local notification = window:Notify({
+title = "Lunar",
+message = "Profile saved.",
+duration = 4,
+icon = "house",
+})</code></pre>
+</section>
+<section id="configuration">
+  <h2>Configuration</h2>
+  <dl class="fields"><div><dt><code>message</code> <span>string</span></dt><dd>The notification body.</dd></div>
+<div><dt><code>title</code> <span>string, optional</span></dt><dd>A heading above the message.</dd></div>
+<div><dt><code>duration</code> <span>number, optional</span></dt><dd>Time in seconds. Defaults to 4.</dd></div>
+<div><dt><code>icon</code> <span>number or string, optional</span></dt><dd>An <a href="icons.html">image asset or registered icon name</a>.</dd></div></dl>
+</section>
+<section id="methods">
+  <h2>Dismiss a notification</h2>
+  <p>Call <code>notification:Destroy()</code> to dismiss it early.</p>
+</section>

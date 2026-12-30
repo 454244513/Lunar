@@ -65,40 +65,40 @@
     <section id="loader">
       <h2>Load Lunar</h2>
       <div class="loader-example">
-<fieldset class="loader-tabs"><legend class="sr-only">Source loader</legend>
-<label><input name="loader" type="radio" value="remote" checked>Remote</label>
-<label><input name="loader" type="radio" value="local">Local</label>
-</fieldset>
-<template class="local">local loadLunar = assert(loadstring(readfile(&quot;src/init.luau&quot;)))
-local Lunar = loadLunar()</template>
-<template class="remote">local source = game:HttpGet(
+    <fieldset class="loader-tabs"><legend class="sr-only">Source loader</legend>
+    <label><input name="loader" type="radio" value="remote" checked>Remote</label>
+    <label><input name="loader" type="radio" value="local">Local</label>
+    </fieldset>
+    <template class="local">local loadLunar = assert(loadstring(readfile(&quot;src/init.luau&quot;)))
+    local Lunar = loadLunar()</template>
+    <template class="remote">local source = game:HttpGet(
     &quot;https://raw.githubusercontent.com/454244513/Lunar/main/src/init.luau&quot;
-)
-local Lunar = assert(loadstring(source))()</template>
-<template class="snippet">local window = Lunar:CreateWindow({
+    )
+    local Lunar = assert(loadstring(source))()</template>
+    <template class="snippet">local window = Lunar:CreateWindow({
     title = &quot;Lunar&quot;,
     anonymous = true,
     configuration = { autoSave = false, autoLoad = false },
-})
-local tab = window:CreateTab({ name = &quot;General&quot; })
-local group = window:CreateGroup({
+    })
+    local tab = window:CreateTab({ name = &quot;General&quot; })
+    local group = window:CreateGroup({
     parent = tab.MainColumn,
     title = &quot;Preferences&quot;,
-})
-window:CreateToggle({
+    })
+    window:CreateToggle({
     parent = group,
     text = &quot;Enable effects&quot;,
     default = true,
-})
-local intensity = window:CreateStat({
+    })
+    local intensity = window:CreateStat({
     parent = group,
     text = &quot;Current intensity&quot;,
     default = 60,
     suffix = &quot;%&quot;,
     display = &quot;change&quot;,
-})
-intensity:Set(75)
-window:CreateSlider({
+    })
+    intensity:Set(75)
+    window:CreateSlider({
     parent = group,
     text = &quot;Intensity&quot;,
     min = 0,
@@ -107,47 +107,47 @@ window:CreateSlider({
     callback = function(value)
         intensity:Set(value)
     end,
-})
-window:CreateDivider({ parent = group })
-window:CreateTag({ parent = group, text = &quot;Preview&quot; })
-window:CreateDropdown({
+    })
+    window:CreateDivider({ parent = group })
+    window:CreateTag({ parent = group, text = &quot;Preview&quot; })
+    window:CreateDropdown({
     parent = group,
     text = &quot;Mode&quot;,
     options = { &quot;Pulse&quot;, &quot;Steady&quot;, &quot;Breathing&quot; },
     default = &quot;Pulse&quot;,
-})
-window:SelectTab(tab.Name)
-window:SetVisible(true)</template>
-<p class="loader-note">Requires game:HttpGet to load Lunar from the GitHub main branch.</p>
-<pre><code class="language-lua">local source = game:HttpGet(
+    })
+    window:SelectTab(tab.Name)
+    window:SetVisible(true)</template>
+    <p class="loader-note">Requires game:HttpGet to load Lunar from the GitHub main branch.</p>
+    <pre><code class="language-lua">local source = game:HttpGet(
     &quot;https://raw.githubusercontent.com/454244513/Lunar/main/src/init.luau&quot;
-)
-local Lunar = assert(loadstring(source))()
+    )
+    local Lunar = assert(loadstring(source))()
 
-local window = Lunar:CreateWindow({
+    local window = Lunar:CreateWindow({
     title = &quot;Lunar&quot;,
     anonymous = true,
     configuration = { autoSave = false, autoLoad = false },
-})
-local tab = window:CreateTab({ name = &quot;General&quot; })
-local group = window:CreateGroup({
+    })
+    local tab = window:CreateTab({ name = &quot;General&quot; })
+    local group = window:CreateGroup({
     parent = tab.MainColumn,
     title = &quot;Preferences&quot;,
-})
-window:CreateToggle({
+    })
+    window:CreateToggle({
     parent = group,
     text = &quot;Enable effects&quot;,
     default = true,
-})
-local intensity = window:CreateStat({
+    })
+    local intensity = window:CreateStat({
     parent = group,
     text = &quot;Current intensity&quot;,
     default = 60,
     suffix = &quot;%&quot;,
     display = &quot;change&quot;,
-})
-intensity:Set(75)
-window:CreateSlider({
+    })
+    intensity:Set(75)
+    window:CreateSlider({
     parent = group,
     text = &quot;Intensity&quot;,
     min = 0,
@@ -156,18 +156,18 @@ window:CreateSlider({
     callback = function(value)
         intensity:Set(value)
     end,
-})
-window:CreateDivider({ parent = group })
-window:CreateTag({ parent = group, text = &quot;Preview&quot; })
-window:CreateDropdown({
+    })
+    window:CreateDivider({ parent = group })
+    window:CreateTag({ parent = group, text = &quot;Preview&quot; })
+    window:CreateDropdown({
     parent = group,
     text = &quot;Mode&quot;,
     options = { &quot;Pulse&quot;, &quot;Steady&quot;, &quot;Breathing&quot; },
     default = &quot;Pulse&quot;,
-})
-window:SelectTab(tab.Name)
-window:SetVisible(true)</code></pre>
-</div>
+    })
+    window:SelectTab(tab.Name)
+    window:SetVisible(true)</code></pre>
+    </div>
     </section>
     <section id="explore">
       <h2>Explore the library</h2>
@@ -175,12 +175,7 @@ window:SetVisible(true)</code></pre>
     </section>
     <footer class="pager"><a href="getting-started.html">Next: Quickstart <span aria-hidden="true">→</span></a></footer>
   </main>
-  <nav class="outline" aria-label="On this page">
-    <p>On this page</p>
-    <a href="#start">Build an interface</a>
-    <a href="#loader">Load Lunar</a>
-    <a href="#explore">Explore the library</a>
-  </nav>
+  <nav class="outline" aria-label="On this page"><p>On this page</p><a href="#start">Build an interface</a><a href="#loader">Load Lunar</a><a href="#explore">Explore the library</a></nav>
 </div>
 </body>
 </html>

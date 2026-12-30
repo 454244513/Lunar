@@ -63,29 +63,29 @@
     title = "Lunar",
     subtitle = "Settings",
     theme = "Dark",
-})</code></pre><p>Load the module and call <code>CreateWindow</code> from a compatible client. The <a href="getting-started.html">quickstart</a> explains the runtime requirements. Add a <a href="tabs.html">tab</a> to start arranging controls.</p>
+    })</code></pre><p>Load the module and call <code>CreateWindow</code> from a compatible client. The <a href="getting-started.html">quickstart</a> explains the runtime requirements. Add a <a href="tabs.html">tab</a> to start arranging controls.</p>
     </section>
     <section id="configuration">
       <h2>Configuration</h2>
       <dl class="fields"><div><dt><code>title</code> <span>string, optional</span></dt><dd>The main window title. Defaults to Lunar.</dd></div>
-<div><dt><code>subtitle</code> <span>string, optional</span></dt><dd>Secondary text displayed under the title.</dd></div>
-<div><dt><code>theme / themes</code> <span>string or table, optional</span></dt><dd>Choose a built-in or custom <a href="themes.html">theme</a>.</dd></div>
-<div><dt><code>gameName</code> <span>string, optional</span></dt><dd>Overrides the game name displayed in the overview.</dd></div>
-<div><dt><code>locale</code> <span>string, optional</span></dt><dd>Defaults to English. See <a href="localization.html">localization</a>.</dd></div>
-<div><dt><code>configuration</code> <span>table, optional</span></dt><dd>Sets the folder, profile name, and automatic <a href="saving.html">saving</a> behavior.</dd></div></dl>
+    <div><dt><code>subtitle</code> <span>string, optional</span></dt><dd>Secondary text displayed under the title.</dd></div>
+    <div><dt><code>theme / themes</code> <span>string or table, optional</span></dt><dd>Choose a built-in or custom <a href="themes.html">theme</a>.</dd></div>
+    <div><dt><code>gameName</code> <span>string, optional</span></dt><dd>Overrides the game name displayed in the overview.</dd></div>
+    <div><dt><code>locale</code> <span>string, optional</span></dt><dd>Defaults to English. See <a href="localization.html">localization</a>.</dd></div>
+    <div><dt><code>configuration</code> <span>table, optional</span></dt><dd>Sets the folder, profile name, and automatic <a href="saving.html">saving</a> behavior.</dd></div></dl>
     </section>
     <section id="anonymous">
       <h2>Anonymous mode</h2>
       <p>Set <code>anonymous = true</code> in <code>CreateWindow</code> to show Roblox (@Roblox, user ID 1) and its avatar in the sidebar and overview. The option defaults to <code>false</code>.</p>
       <pre><code class="language-lua">window:SetAnonymous(true)
-window:SetAnonymous(false)</code></pre>
+    window:SetAnonymous(false)</code></pre>
       <p>The Anonymous mode switch in account settings controls the same display option. Switching it off restores the local player’s name and avatar. Player lists and saved profiles continue to use the actual player.</p>
     </section>
     <section id="visibility">
       <h2>Visibility and lifecycle</h2>
       <pre><code class="language-lua">window:SetVisible(true)
-window:Toggle()
-window:Destroy()</code></pre><p><code>SetVisible(visible, showLauncher?)</code> can also control whether to show the launcher when closing the window. Destroy the old window before creating another in the same GUI container.</p>
+    window:Toggle()
+    window:Destroy()</code></pre><p><code>SetVisible(visible, showLauncher?)</code> can also control whether to show the launcher when closing the window. Destroy the old window before creating another in the same GUI container.</p>
     </section>
     <footer class="pager"><a href="tabs.html">Next: Tabs <span aria-hidden="true">→</span></a></footer>
   </main>

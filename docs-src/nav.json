@@ -1,0 +1,159 @@
+[
+  {
+    "label": "Get started",
+    "pages": [
+      {
+        "slug": "overview",
+        "navLabel": "Overview",
+        "title": "Overview",
+        "description": "Build Roblox client interfaces with windows, controls, themes, and saved preferences.",
+        "bodyClass": "overview"
+      },
+      {
+        "slug": "getting-started",
+        "navLabel": "Quickstart",
+        "title": "Run the UI demo",
+        "description": "Run the Lunar UI demo to try tagged controls, color palettes, themes, and dialogs."
+      }
+    ]
+  },
+  {
+    "label": "Layout",
+    "pages": [
+      {
+        "slug": "windows",
+        "navLabel": "Windows",
+        "title": "Windows",
+        "description": "Create and manage the root container for tabs and controls."
+      },
+      {
+        "slug": "tabs",
+        "navLabel": "Tabs",
+        "title": "Tabs",
+        "description": "Divide a window into sections with independent columns."
+      },
+      {
+        "slug": "groups",
+        "navLabel": "Groups",
+        "title": "Groups",
+        "description": "Place related controls under a heading inside a tab column."
+      }
+    ]
+  },
+  {
+    "label": "Controls",
+    "pages": [
+      {
+        "slug": "buttons",
+        "navLabel": "Buttons",
+        "title": "Buttons",
+        "description": "Run an action when a button is pressed."
+      },
+      {
+        "slug": "toggles",
+        "navLabel": "Toggles",
+        "title": "Toggles",
+        "description": "Let the user switch a setting on or off."
+      },
+      {
+        "slug": "sliders",
+        "navLabel": "Sliders",
+        "title": "Sliders",
+        "description": "Pick a numeric value within a defined range."
+      },
+      {
+        "slug": "dropdowns",
+        "navLabel": "Dropdowns",
+        "title": "Dropdowns",
+        "description": "Choose one or more options from a menu."
+      },
+      {
+        "slug": "inputs",
+        "navLabel": "Inputs",
+        "title": "Inputs",
+        "description": "Collect and edit text in a control."
+      },
+      {
+        "slug": "color-pickers",
+        "navLabel": "Color pickers",
+        "title": "Color pickers",
+        "description": "Choose a color and adjust its transparency."
+      }
+    ]
+  },
+  {
+    "label": "Display",
+    "pages": [
+      {
+        "slug": "stats",
+        "navLabel": "Stats",
+        "title": "Stats",
+        "description": "Display a number and optionally show how it changed."
+      },
+      {
+        "slug": "text",
+        "navLabel": "Text",
+        "title": "Text",
+        "description": "Add explanatory text inside a group or column."
+      },
+      {
+        "slug": "tags",
+        "navLabel": "Tags",
+        "title": "Tags",
+        "description": "Show a short label next to other content."
+      },
+      {
+        "slug": "dividers",
+        "navLabel": "Dividers",
+        "title": "Dividers",
+        "description": "Add a visual separator between controls."
+      }
+    ]
+  },
+  {
+    "label": "Feedback",
+    "pages": [
+      {
+        "slug": "notifications",
+        "navLabel": "Notifications",
+        "title": "Notifications",
+        "description": "Show temporary feedback without interrupting the user."
+      },
+      {
+        "slug": "popups",
+        "navLabel": "Popups",
+        "title": "Popups",
+        "description": "Ask the user to confirm or cancel an action."
+      }
+    ]
+  },
+  {
+    "label": "Configuration",
+    "pages": [
+      {
+        "slug": "icons",
+        "navLabel": "Icons",
+        "title": "Icons",
+        "description": "Use a Roblox image asset directly or register a readable name for repeated use."
+      },
+      {
+        "slug": "themes",
+        "navLabel": "Themes",
+        "title": "Themes",
+        "description": "Choose a built-in theme or override individual colors for your window."
+      },
+      {
+        "slug": "saving",
+        "navLabel": "Saving",
+        "title": "Saving",
+        "description": "Persist named profiles or read and update control values during a session."
+      },
+      {
+        "slug": "localization",
+        "navLabel": "Localization",
+        "title": "Localization",
+        "description": "Translate window text and choose which language to display."
+      }
+    ]
+  }
+]

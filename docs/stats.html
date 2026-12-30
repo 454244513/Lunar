@@ -59,7 +59,7 @@
     <p class="intro">Display a number and optionally show how it changed.</p>
     <a class="window-screenshot" href="assets/stats-preview.png"><img src="assets/stats-preview.png" width="900" height="270" alt="Intensity stat at 75% with a +15% change from 60%"></a>
     <section id="create">
-      <h2>Use CreateStat</h2>
+      <h2>Example</h2>
       <pre><code class="language-lua">local stat = window:CreateStat({
     parent = group,
     text = "Intensity",
@@ -67,25 +67,26 @@
     suffix = "%",
     display = "change",
     compact = true,
-})
-stat:Set(75)</code></pre>
+    })
+    stat:Set(75)</code></pre>
     </section>
     <section id="configuration">
       <h2>Configuration</h2>
-      <dl class="fields"><div><dt><code>parent</code> <span>Instance</span></dt><dd>The group or column that contains the stat.</dd></div>
-<div><dt><code>text</code> <span>string</span></dt><dd>The stat label.</dd></div>
-<div><dt><code>default</code> <span>number</span></dt><dd>The initial displayed value.</dd></div>
-<div><dt><code>prefix / suffix</code> <span>string, optional</span></dt><dd>Text before or after the value.</dd></div>
-<div><dt><code>display</code> <span>string, optional</span></dt><dd><code>"value"</code> hides the change indicator. <code>"change"</code> shows it.</dd></div>
-<div><dt><code>compact</code> <span>boolean, optional</span></dt><dd>Uses a shorter display.</dd></div></dl>
+      <p>Choose a <a href="groups.html#controls">parent container</a> for this control.</p>
+      <dl class="fields">
+    <div><dt><code>text</code> <span>string</span></dt><dd>The stat label.</dd></div>
+    <div><dt><code>default</code> <span>number</span></dt><dd>The initial displayed value.</dd></div>
+    <div><dt><code>prefix / suffix</code> <span>string, optional</span></dt><dd>Text before or after the value.</dd></div>
+    <div><dt><code>display</code> <span>string, optional</span></dt><dd><code>"value"</code> hides the change indicator. <code>"change"</code> shows it.</dd></div>
+    <div><dt><code>compact</code> <span>boolean, optional</span></dt><dd>Uses a shorter display.</dd></div></dl>
     </section>
     <section id="methods">
-      <h2>Working with the result</h2>
+      <h2>Update the value or baseline</h2>
       <p>Call <code>stat:Set(value)</code> to update the number or <code>stat:ResetBaseline(value?)</code> to reset the comparison baseline.</p>
     </section>
     <footer class="pager"><a href="text.html">Next: Text <span aria-hidden="true">→</span></a></footer>
   </main>
-  <nav class="outline" aria-label="On this page"><p>On this page</p><a href="#create">Use CreateStat</a><a href="#configuration">Configuration</a><a href="#methods">Working with the result</a></nav>
+  <nav class="outline" aria-label="On this page"><p>On this page</p><a href="#create">Example</a><a href="#configuration">Configuration</a><a href="#methods">Update the value or baseline</a></nav>
 </div>
 </body>
 </html>

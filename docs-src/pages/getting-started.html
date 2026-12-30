@@ -1,0 +1,20 @@
+<h1>Run the UI demo</h1>
+<p class="intro">Open the control gallery and try Lunar’s components in a working window.</p>
+<section id="load">
+  <h2>Runtime requirements</h2>
+  <p>Use a compatible Roblox client host that provides <code>loadstring</code> and <code>gethui()</code>. The GitHub example also requires <code>game:HttpGet</code>.</p>
+</section>
+<section id="first-window">
+  <h2>Load the demo</h2>
+  <p>Run this snippet to load and open the control gallery from the GitHub main branch.</p>
+  <pre><code class="language-lua">local window = assert(loadstring(game:HttpGet(
+"https://raw.githubusercontent.com/454244513/Lunar/main/examples/ui-demo.lua"
+)))()</code></pre>
+  <p>The demo returns the window. Call <code>window:Destroy()</code> when you’re finished.</p>
+</section>
+<section id="demo">
+  <h2>Run locally</h2>
+  <p>Place <code>src/init.luau</code> and <code>examples/ui-demo.lua</code> at those relative paths in the host’s file workspace. With <code>readfile</code>, run <code>assert(loadstring(readfile("examples/ui-demo.lua")))()</code>. You can also pass a loaded Lunar module as the demo’s first argument.</p>
+  <p>Try the <a href="toggles.html">tagged toggles</a>, <a href="sliders.html">sliders</a>, <a href="color-pickers.html#multiple">multi-color picker</a>, <a href="stats.html">live stats</a>, <a href="themes.html">themes</a>, <a href="notifications.html">notifications</a>, and <a href="popups.html">dialogs</a>.</p>
+  <p>Open Effect palette and scroll the swatch strip horizontally to reach Edge.</p>
+</section>

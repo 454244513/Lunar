@@ -1,0 +1,16 @@
+<h1>Localization</h1>
+<p class="intro">Translate window text and choose which language to display.</p>
+<section id="catalogs">
+  <h2>Use translation catalogs</h2>
+  <p>English (<code>en</code>) is the default. Set <code>locale</code> to a supported ID or use <code>"auto"</code> to select a supported client language. The language menu also includes Simplified Chinese (<code>zh</code>).</p><pre><code class="language-lua">local window = Lunar:CreateWindow({
+title = "Lunar",
+localeNames = { fr = "French" },
+translations = {
+    fr = { ["Enable effects"] = "Activer les effets" },
+},
+})
+window:RegisterTranslations({
+fr = { ["Settings"] = "Parametres" },
+})
+window:SetLocale("fr")</code></pre><p>Key each catalog by locale ID, then by the original English text. A regional locale can fall back to its base language, such as <code>fr-ca</code> to <code>fr</code>. An optional <code>translator(source, localeId)</code> runs before the catalogs. Return <code>nil</code> or an empty string to continue with the catalogs.</p>
+</section>

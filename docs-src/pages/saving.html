@@ -1,0 +1,35 @@
+<h1>Save and restore preferences</h1>
+<p class="intro">Persist named profiles or read and update control values during a session.</p>
+<section id="setup">
+  <h2>Configure saving</h2>
+  <pre><code class="language-lua">local window = Lunar:CreateWindow({
+title = "Lunar",
+configuration = {
+    fileName = "Preferences",
+    autoSave = true,
+    autoLoad = true,
+},
+})</code></pre><p>The default path is <code>Lunar/Configs/&lt;window title&gt;/&lt;PlaceId&gt;</code>. Lunar replaces characters outside letters, digits, underscores, and hyphens in the title with underscores. Set <code>customFolder</code> or <code>folderName</code> to choose a different path.</p>
+</section>
+<section id="flags">
+  <h2>Read and write control values</h2>
+  <p>Set a stable <code>flag</code> on toggles, sliders, dropdowns, inputs, and color pickers. Without a flag, Lunar derives one from the tab, group, and control text. Set <code>persist = false</code> to exclude a control from configuration.</p><pre><code class="language-lua">window:CreateToggle({
+parent = group,
+text = "Show notices",
+flag = "show-notices",
+default = true,
+})
+
+print(window:Get("show-notices"))
+window.Flags["show-notices"] = false
+local ok, reason = window:Set("show-notices", true)
+if not ok then warn(reason) end</code></pre><p>Writing to <code>Flags</code> updates the UI and runs the control’s callback. <code>Get</code> returns <code>nil</code> for unknown flags and copies multiselect values. <code>Set</code> returns <code>false, reason</code> for unknown flags or invalid values. For a color picker, pass a <code>Color3</code> or a table with a hex <code>color</code> and numeric <code>transparency</code>.</p>
+</section>
+<section id="profiles">
+  <h2>Manage profiles</h2>
+  <div class="table-wrap"><table><thead><tr><th scope="col">Method</th><th scope="col">Use</th></tr></thead><tbody><tr><td><code>window:Save(name?)</code></td><td>Write the current state.</td></tr><tr><td><code>window:Load(name?)</code></td><td>Restore a profile.</td></tr><tr><td><code>window:ListConfigs()</code></td><td>List known profiles.</td></tr><tr><td><code>window:DeleteConfig(name?)</code></td><td>Delete a profile.</td></tr><tr><td><code>window:ResetDefaults()</code></td><td>Restore initial control values and schedule a write when autosave is enabled.</td></tr></tbody></table></div><p>Save, load, and delete return a success boolean and an optional error string.</p>
+</section>
+<section id="storage">
+  <h2>Supply file storage</h2>
+  <p>File persistence uses host file operations or an adapter passed as <code>configuration.storage</code>. Implement <code>isfile</code>, <code>readfile</code>, <code>writefile</code>, <code>isfolder</code>, <code>makefolder</code>, and <code>delfile</code>. Implement <code>listfiles</code> to let Lunar discover profiles from storage.</p><p>Without file storage, control values are still available during the session. Manual saves and loads return an error.</p>
+</section>

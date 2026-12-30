@@ -1,0 +1,20 @@
+<h1>Customize the window palette</h1>
+<p class="intro">Choose a built-in theme or override individual colors for your window.</p>
+<section id="built-in">
+  <h2>Switch themes</h2>
+  <p>Lunar defaults to <code>Dark</code>. It also includes <code>Light</code>, <code>Cobalt</code>, and <code>Ember</code>.</p><pre><code class="language-lua">local window = Lunar:CreateWindow({ title = "Lunar", theme = "Cobalt" })
+window:ChangeTheme("Ember")</code></pre>
+</section>
+<section id="custom">
+  <h2>Define a custom theme</h2>
+  <p>Pass named palettes in <code>themes</code>. Each palette inherits its unspecified colors from <code>Dark</code>. Use <code>GetThemeColors()</code> to inspect all color keys in the active palette.</p><pre><code class="language-lua">local window = Lunar:CreateWindow({
+title = "Lunar",
+themes = {
+    Violet = {
+        Accent = Color3.fromRGB(183, 154, 255),
+        Background = Color3.fromRGB(29, 24, 43),
+    },
+},
+theme = "Violet",
+})</code></pre><p>To use a single custom palette, pass its color table directly as <code>theme</code>. It appears as <code>Custom</code> in the menu. Use <code>RegisterTheme(name, colors, base?)</code> to register a theme at runtime and optionally inherit from a different palette.</p><div class="note"><strong>When loading a saved profile</strong><p>Register saved custom themes through <code>themes</code> during window creation so their names are available when the profile loads.</p></div>
+</section>

@@ -58,7 +58,7 @@
     <h1>Inputs</h1>
     <p class="intro">Collect and edit text in a control.</p>
     <section id="create">
-      <h2>Use CreateInput</h2>
+      <h2>Example</h2>
       <pre><code class="language-lua">local input = window:CreateInput({
     parent = group,
     text = "Player label",
@@ -68,24 +68,25 @@
     callback = function(value)
         print(value)
     end,
-})</code></pre>
+    })</code></pre>
     </section>
     <section id="configuration">
       <h2>Configuration</h2>
-      <dl class="fields"><div><dt><code>parent</code> <span>Instance</span></dt><dd>The group or column that contains the input.</dd></div>
-<div><dt><code>text</code> <span>string</span></dt><dd>The input label.</dd></div>
-<div><dt><code>placeholder</code> <span>string</span></dt><dd>Text shown while the field is empty.</dd></div>
-<div><dt><code>default</code> <span>string</span></dt><dd>The initial field value.</dd></div>
-<div><dt><code>maxLength</code> <span>number, optional</span></dt><dd>The maximum length of the input.</dd></div>
-<div><dt><code>callback</code> <span>function, optional</span></dt><dd>Receives the committed text.</dd></div></dl>
+      <p>Choose a <a href="groups.html#controls">parent container</a> for this control.</p>
+      <dl class="fields">
+    <div><dt><code>text</code> <span>string</span></dt><dd>The input label.</dd></div>
+    <div><dt><code>placeholder</code> <span>string</span></dt><dd>Text shown while the field is empty.</dd></div>
+    <div><dt><code>default</code> <span>string</span></dt><dd>The initial field value.</dd></div>
+    <div><dt><code>maxLength</code> <span>number, optional</span></dt><dd>The maximum length of the input.</dd></div>
+    <div><dt><code>callback</code> <span>function, optional</span></dt><dd>Receives the committed text.</dd></div></dl>
     </section>
     <section id="methods">
-      <h2>Working with the result</h2>
+      <h2>Set the text</h2>
       <p>Call <code>input:Set(value, notify?)</code> to update the field.</p>
     </section>
     <footer class="pager"><a href="color-pickers.html">Next: Color pickers <span aria-hidden="true">→</span></a></footer>
   </main>
-  <nav class="outline" aria-label="On this page"><p>On this page</p><a href="#create">Use CreateInput</a><a href="#configuration">Configuration</a><a href="#methods">Working with the result</a></nav>
+  <nav class="outline" aria-label="On this page"><p>On this page</p><a href="#create">Example</a><a href="#configuration">Configuration</a><a href="#methods">Set the text</a></nav>
 </div>
 </body>
 </html>

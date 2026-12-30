@@ -58,7 +58,7 @@
     <h1>Color pickers</h1>
     <p class="intro">Choose a color and adjust its transparency.</p>
     <section id="create">
-      <h2>Use CreateColorpicker</h2>
+      <h2>Example</h2>
       <pre><code class="language-lua">local color = window:CreateColorpicker({
     parent = group,
     text = "Accent",
@@ -67,7 +67,7 @@
     callback = function(value, transparency)
         print(value, transparency)
     end,
-})</code></pre>
+    })</code></pre>
     </section>
     <section id="multiple">
       <h2>Multiple color swatches</h2>
@@ -82,26 +82,27 @@
     callback = function(color, transparency, id)
         print(id, color, transparency)
     end,
-})
-palette:SelectColor("fill")
-palette:SetTransparency(0.5, true)</code></pre>
+    })
+    palette:SelectColor("fill")
+    palette:SetTransparency(0.5, true)</code></pre>
       <p>The first entry is selected initially. <code>SelectColor(id)</code> changes the selection. <code>Set</code> and <code>SetTransparency</code> then update the selected swatch.</p>
     </section>
     <section id="configuration">
       <h2>Configuration</h2>
-      <dl class="fields"><div><dt><code>parent</code> <span>Instance</span></dt><dd>The group or column that contains the picker.</dd></div>
-<div><dt><code>text</code> <span>string</span></dt><dd>The picker label.</dd></div>
-<div><dt><code>default</code> <span>Color3</span></dt><dd>The initial color for a single-color picker.</dd></div>
-<div><dt><code>transparency</code> <span>number, optional</span></dt><dd>A value from 0 for opaque to 1 for transparent.</dd></div>
-<div><dt><code>callback</code> <span>function, optional</span></dt><dd>Receives the color and transparency, followed by the swatch ID for a multi-color picker.</dd></div></dl>
+      <p>Choose a <a href="groups.html#controls">parent container</a> for this control.</p>
+      <dl class="fields">
+    <div><dt><code>text</code> <span>string</span></dt><dd>The picker label.</dd></div>
+    <div><dt><code>default</code> <span>Color3</span></dt><dd>The initial color for a single-color picker.</dd></div>
+    <div><dt><code>transparency</code> <span>number, optional</span></dt><dd>A value from 0 for opaque to 1 for transparent.</dd></div>
+    <div><dt><code>callback</code> <span>function, optional</span></dt><dd>Receives the color and transparency, followed by the swatch ID for a multi-color picker.</dd></div></dl>
     </section>
     <section id="methods">
-      <h2>Working with the result</h2>
+      <h2>Update the color</h2>
       <p>Use <code>color:Set(value, notify?)</code> to change the color and <code>color:SetTransparency(value, notify?)</code> to change transparency.</p>
     </section>
     <footer class="pager"><a href="stats.html">Next: Stats <span aria-hidden="true">→</span></a></footer>
   </main>
-  <nav class="outline" aria-label="On this page"><p>On this page</p><a href="#create">Use CreateColorpicker</a><a href="#multiple">Multiple color swatches</a><a href="#configuration">Configuration</a><a href="#methods">Working with the result</a></nav>
+  <nav class="outline" aria-label="On this page"><p>On this page</p><a href="#create">Example</a><a href="#multiple">Multiple color swatches</a><a href="#configuration">Configuration</a><a href="#methods">Update the color</a></nav>
 </div>
 </body>
 </html>

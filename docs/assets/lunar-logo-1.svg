@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" fill="none">
+  <defs>
+    <linearGradient id="c1-moon" x1="112" y1="88" x2="396" y2="424" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#eef2fb"/>
+      <stop offset="45%" stop-color="#75aafb"/>
+      <stop offset="100%" stop-color="#3b6fd8"/>
+    </linearGradient>
+    <linearGradient id="c1-star" x1="312" y1="120" x2="388" y2="196" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#75aafb"/>
+    </linearGradient>
+    <filter id="c1-glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="14" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+  <!-- Clean mathematical crescent: outer R=172 at (246,262), inner cutout R=144 at (314,194) -->
+  <path fill="url(#c1-moon)" d="M246 90C151.0 90 74 167.0 74 262C74 357.0 151.0 434 246 434C320.2 434 383.4 387.0 407.6 321.1C391.1 329.8 372.3 334.7 352.4 334.7C286.6 334.7 233.3 281.4 233.3 215.6C233.3 166.3 263.2 124.0 305.9 105.9C287.6 95.8 267.4 90 246 90Z"/>
+  <!-- Crisp 4-point UI spark -->
+  <path fill="url(#c1-star)" d="M352 104C352 138 366 152 400 152C366 152 352 166 352 200C352 166 338 152 304 152C338 152 352 138 352 104Z"/>
+</svg>

@@ -59,37 +59,38 @@
     <p class="intro">Show a short label next to other content.</p>
     <a class="window-screenshot" href="assets/tags-preview.png"><img src="assets/tags-preview.png" width="900" height="216" alt="Blue Preview, green Active, and amber Paused tags in Lunar"></a>
     <section id="create">
-      <h2>Use CreateTag</h2>
+      <h2>Example</h2>
       <p>Preview uses the theme accent. Pass a <code>Color3</code> to set a custom color for Active or Paused.</p>
       <p>Tags sit side by side in a horizontal parent layout. A standard group stacks them vertically.</p>
       <pre><code class="language-lua">window:CreateTag({
     parent = group,
     text = "Preview",
-})
-window:CreateTag({
+    })
+    window:CreateTag({
     parent = group,
     text = "Active",
     color = Color3.fromRGB(123, 214, 178),
-})
-window:CreateTag({
+    })
+    window:CreateTag({
     parent = group,
     text = "Paused",
     color = Color3.fromRGB(255, 192, 105),
-})</code></pre>
+    })</code></pre>
     </section>
     <section id="configuration">
       <h2>Configuration</h2>
-      <dl class="fields"><div><dt><code>parent</code> <span>Instance</span></dt><dd>The group or column that contains the tag.</dd></div>
-<div><dt><code>text</code> <span>string</span></dt><dd>The tag caption.</dd></div>
-<div><dt><code>color</code> <span>Color3, optional</span></dt><dd>Overrides the theme accent for the tag.</dd></div></dl>
+      <p>Choose a <a href="groups.html#controls">parent container</a> for this control.</p>
+      <dl class="fields">
+    <div><dt><code>text</code> <span>string</span></dt><dd>The tag caption.</dd></div>
+    <div><dt><code>color</code> <span>Color3, optional</span></dt><dd>Overrides the theme accent for the tag.</dd></div></dl>
     </section>
     <section id="methods">
-      <h2>Working with the result</h2>
+      <h2>Returned label</h2>
       <p>Returns the tag’s <code>TextLabel</code>.</p>
     </section>
     <footer class="pager"><a href="dividers.html">Next: Dividers <span aria-hidden="true">→</span></a></footer>
   </main>
-  <nav class="outline" aria-label="On this page"><p>On this page</p><a href="#create">Use CreateTag</a><a href="#configuration">Configuration</a><a href="#methods">Working with the result</a></nav>
+  <nav class="outline" aria-label="On this page"><p>On this page</p><a href="#create">Example</a><a href="#configuration">Configuration</a><a href="#methods">Returned label</a></nav>
 </div>
 </body>
 </html>

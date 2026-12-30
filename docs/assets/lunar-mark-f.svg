@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
+  <!-- Lunar Mark F: Bold Sculpted Crescent + Horizon Bar (Sirius monochrome style) -->
+  <!-- Sculpted architectural crescent -->
+  <path fill="#FFFFFF" d="M244 60C140.2 60 56 144.2 56 248C56 351.8 140.2 436 244 436C316.8 436 379.9 394.6 411.1 334.0C416.8 322.9 407.1 310.3 395.0 313.5C379.7 317.5 363.6 319.7 347.0 319.7C259.2 319.7 188.0 248.5 188.0 160.7C188.0 129.6 196.9 100.6 212.3 76.1C218.2 66.7 211.4 60 200.3 60H244Z"/>
+  <!-- Sleek geometric horizon / orbital blade -->
+  <path fill="#FFFFFF" d="M294 214C294 196.3 308.3 182 326 182H434C446.2 182 456 191.8 456 204C456 226.1 438.1 244 416 244H326C308.3 244 294 229.7 294 212V214Z"/>
+</svg>

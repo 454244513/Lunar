@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" fill="none">
+  <defs>
+    <linearGradient id="c3-bg" x1="48" y1="48" x2="464" y2="464" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#182131"/>
+      <stop offset="100%" stop-color="#0a0a0b"/>
+    </linearGradient>
+    <linearGradient id="c3-border" x1="48" y1="48" x2="464" y2="464" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#75aafb" stop-opacity="0.75"/>
+      <stop offset="50%" stop-color="#25262b" stop-opacity="0.6"/>
+      <stop offset="100%" stop-color="#75aafb" stop-opacity="0.25"/>
+    </linearGradient>
+    <linearGradient id="c3-moon" x1="156" y1="128" x2="356" y2="384" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#eef2fb"/>
+      <stop offset="55%" stop-color="#75aafb"/>
+      <stop offset="100%" stop-color="#3a6cd6"/>
+    </linearGradient>
+    <radialGradient id="c3-glow" cx="50%" cy="45%" r="48%">
+      <stop offset="0%" stop-color="#75aafb" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#75aafb" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <!-- Dark UI Tile -->
+  <rect x="44" y="44" width="424" height="424" rx="96" fill="url(#c3-bg)" stroke="url(#c3-border)" stroke-width="6"/>
+  <!-- Ambient Glow -->
+  <circle cx="256" cy="256" r="176" fill="url(#c3-glow)"/>
+  <!-- Subtle inner glass ring -->
+  <circle cx="256" cy="256" r="144" stroke="#75aafb" stroke-opacity="0.16" stroke-width="2"/>
+  <!-- Layered Crescent -->
+  <path fill="url(#c3-moon)" d="M250 132C181.5 132 126 187.5 126 256C126 324.5 181.5 380 250 380C303.6 380 349.3 346.0 366.8 298.4C354.9 304.7 341.3 308.2 326.9 308.2C279.4 308.2 240.9 269.7 240.9 222.2C240.9 186.6 262.5 156.1 293.3 143.0C280.1 135.8 265.5 132 250 132Z"/>
+  <!-- Crisp accent dot -->
+  <circle cx="332" cy="184" r="16" fill="#eef2fb"/>
+</svg>

@@ -1,0 +1,32 @@
+<h1>Toggles</h1>
+<p class="intro">Let the user switch a setting on or off.</p>
+<section id="create">
+  <h2>Example</h2>
+  <pre><code class="language-lua">local toggle = window:CreateToggle({
+parent = group,
+text = "Enable effects",
+tag = "Demo",
+default = true,
+flag = "effects-enabled",
+callback = function(enabled)
+    print(enabled)
+end,
+})</code></pre>
+</section>
+<section id="configuration">
+  <h2>Configuration</h2>
+  <p>Choose a <a href="groups.html#controls">parent container</a> for this control.</p>
+  <dl class="fields">
+<div><dt><code>text</code> <span>string</span></dt><dd>The toggle label.</dd></div>
+<div><dt><code>default</code> <span>boolean</span></dt><dd>The initial on or off state.</dd></div>
+<div><dt><code>callback</code> <span>function, optional</span></dt><dd>Receives the new boolean value.</dd></div>
+<div><dt><code>description</code> <span>string, optional</span></dt><dd>Add explanatory text.</dd></div>
+<div><dt><code>tag</code> <span>string, optional</span></dt><dd>Show a short badge beside the toggle label. See <a href="tags.html">Tags</a> for standalone labels.</dd></div>
+<div><dt><code>options</code> <span>function, optional</span></dt><dd>Receives the parent container for controls shown in the toggle’s options panel.</dd></div>
+<div><dt><code>colorpicker</code> <span>table, optional</span></dt><dd>Embed a <a href="color-pickers.html">color picker</a> in the toggle row.</dd></div>
+<div><dt><code>flag / persist</code> <span>string / boolean, optional</span></dt><dd>Control how the value is <a href="saving.html">saved</a>.</dd></div></dl>
+</section>
+<section id="methods">
+  <h2>Set the state</h2>
+  <p>Call <code>toggle:Set(value, notify?, instant?)</code> to set the state. Pass <code>true</code> for <code>notify</code> to run the callback.</p>
+</section>

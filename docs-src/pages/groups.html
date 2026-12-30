@@ -1,0 +1,37 @@
+<h1>Groups</h1>
+<p class="intro">Place related controls under a heading inside a tab column.</p>
+<section id="create">
+  <h2>Create a group</h2>
+  <pre><code class="language-lua">local tab = window:CreateTab({
+name = "General",
+})
+local group = window:CreateGroup({
+parent = tab.MainColumn,
+title = "Display",
+icon = "house",
+})</code></pre><p><code>CreateGroup</code> returns the group’s inner content <code>Frame</code>. Pass that frame as <code>parent</code> when adding controls. The group grows as controls are added.</p>
+</section>
+<section id="configuration">
+  <h2>Configuration</h2>
+  <dl class="fields"><div><dt><code>parent</code> <span>Instance</span></dt><dd>The container that receives the group, usually <code>tab.MainColumn</code> or <code>tab.OtherColumn</code>.</dd></div>
+<div><dt><code>title</code> <span>string</span></dt><dd>The heading displayed at the top of the group.</dd></div>
+<div><dt><code>icon</code> <span>number or string, optional</span></dt><dd>An <a href="icons.html">image asset or registered icon name</a> shown beside the title.</dd></div></dl>
+</section>
+<section id="controls">
+  <h2>Add controls to a group</h2>
+  <p>Set a control’s <code>parent</code> to a group, <code>tab.MainColumn</code>, or <code>tab.OtherColumn</code>.</p>
+  <pre><code class="language-lua">window:CreateToggle({
+parent = group,
+text = "Show notices",
+default = true,
+flag = "show-notices",
+})
+
+window:CreateButton({
+parent = group,
+text = "Test notice",
+callback = function()
+    window:Notify({ message = "Notifications are working." })
+end,
+})</code></pre><p>To place groups side by side on a wide window, create one in each tab column. If a saved control has no explicit <code>flag</code>, its group title contributes to the generated key. Use an explicit flag if you plan to rename the group.</p>
+</section>

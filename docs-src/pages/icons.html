@@ -1,0 +1,25 @@
+<h1>Add icons to the interface</h1>
+<p class="intro">Use a Roblox image asset directly or register a readable name for repeated use.</p>
+<section id="asset">
+  <h2>Use an image asset</h2>
+  <pre><code class="language-lua">local tab = window:CreateTab({ name = "Home", icon = "house" })
+local group = window:CreateGroup({
+parent = tab.MainColumn,
+title = "Shortcuts",
+icon = 93364949241311,
+})</code></pre><p>The <code>icon</code> field is available on tabs, groups, buttons, notifications, and dialogs. Built-in names include <code>house</code> and <code>lucide:house</code>.</p>
+</section>
+<section id="register">
+  <h2>Register named icons</h2>
+  <pre><code class="language-lua">Lunar:RegisterIcons("app", {
+home = "rbxassetid://93364949241311",
+})
+window:CreateButton({
+parent = group,
+text = "Back to home",
+icon = "app:home",
+callback = function()
+    window:SelectTab("Home")
+end,
+})</code></pre><p>Register numeric IDs, strings of digits, <code>rbxassetid://</code> URLs, or <code>rbxasset://</code> image paths. The target client must be able to access the asset.</p>
+</section>

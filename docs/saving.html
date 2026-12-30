@@ -66,7 +66,7 @@
         autoSave = true,
         autoLoad = true,
     },
-})</code></pre><p>The default path is <code>Lunar/Configs/&lt;window title&gt;/&lt;PlaceId&gt;</code>. Lunar replaces characters outside letters, digits, underscores, and hyphens in the title with underscores. Set <code>customFolder</code> or <code>folderName</code> to choose a different path.</p>
+    })</code></pre><p>The default path is <code>Lunar/Configs/&lt;window title&gt;/&lt;PlaceId&gt;</code>. Lunar replaces characters outside letters, digits, underscores, and hyphens in the title with underscores. Set <code>customFolder</code> or <code>folderName</code> to choose a different path.</p>
     </section>
     <section id="flags">
       <h2>Read and write control values</h2>
@@ -75,12 +75,12 @@
     text = "Show notices",
     flag = "show-notices",
     default = true,
-})
+    })
 
-print(window:Get("show-notices"))
-window.Flags["show-notices"] = false
-local ok, reason = window:Set("show-notices", true)
-if not ok then warn(reason) end</code></pre><p>Writing to <code>Flags</code> updates the UI and runs the control’s callback. <code>Get</code> returns <code>nil</code> for unknown flags and copies multiselect values. <code>Set</code> returns <code>false, reason</code> for unknown flags or invalid values. For a color picker, pass a <code>Color3</code> or a table with a hex <code>color</code> and numeric <code>transparency</code>.</p>
+    print(window:Get("show-notices"))
+    window.Flags["show-notices"] = false
+    local ok, reason = window:Set("show-notices", true)
+    if not ok then warn(reason) end</code></pre><p>Writing to <code>Flags</code> updates the UI and runs the control’s callback. <code>Get</code> returns <code>nil</code> for unknown flags and copies multiselect values. <code>Set</code> returns <code>false, reason</code> for unknown flags or invalid values. For a color picker, pass a <code>Color3</code> or a table with a hex <code>color</code> and numeric <code>transparency</code>.</p>
     </section>
     <section id="profiles">
       <h2>Manage profiles</h2>
@@ -90,6 +90,7 @@ if not ok then warn(reason) end</code></pre><p>Writing to <code>Flags</code> upd
       <h2>Supply file storage</h2>
       <p>File persistence uses host file operations or an adapter passed as <code>configuration.storage</code>. Implement <code>isfile</code>, <code>readfile</code>, <code>writefile</code>, <code>isfolder</code>, <code>makefolder</code>, and <code>delfile</code>. Implement <code>listfiles</code> to let Lunar discover profiles from storage.</p><p>Without file storage, control values are still available during the session. Manual saves and loads return an error.</p>
     </section>
+    <footer class="pager"><a href="localization.html">Next: Localization <span aria-hidden="true">→</span></a></footer>
   </main>
   <nav class="outline" aria-label="On this page"><p>On this page</p><a href="#setup">Configure saving</a><a href="#flags">Read and write control values</a><a href="#profiles">Manage profiles</a><a href="#storage">Supply file storage</a></nav>
 </div>

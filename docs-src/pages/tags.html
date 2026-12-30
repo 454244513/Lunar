@@ -1,0 +1,33 @@
+<h1>Tags</h1>
+<p class="intro">Show a short label next to other content.</p>
+<a class="window-screenshot" href="assets/tags-preview.png"><img src="assets/tags-preview.png" width="900" height="216" alt="Blue Preview, green Active, and amber Paused tags in Lunar"></a>
+<section id="create">
+  <h2>Example</h2>
+  <p>Preview uses the theme accent. Pass a <code>Color3</code> to set a custom color for Active or Paused.</p>
+  <p>Tags sit side by side in a horizontal parent layout. A standard group stacks them vertically.</p>
+  <pre><code class="language-lua">window:CreateTag({
+parent = group,
+text = "Preview",
+})
+window:CreateTag({
+parent = group,
+text = "Active",
+color = Color3.fromRGB(123, 214, 178),
+})
+window:CreateTag({
+parent = group,
+text = "Paused",
+color = Color3.fromRGB(255, 192, 105),
+})</code></pre>
+</section>
+<section id="configuration">
+  <h2>Configuration</h2>
+  <p>Choose a <a href="groups.html#controls">parent container</a> for this control.</p>
+  <dl class="fields">
+<div><dt><code>text</code> <span>string</span></dt><dd>The tag caption.</dd></div>
+<div><dt><code>color</code> <span>Color3, optional</span></dt><dd>Overrides the theme accent for the tag.</dd></div></dl>
+</section>
+<section id="methods">
+  <h2>Returned label</h2>
+  <p>Returns the tag’s <code>TextLabel</code>.</p>
+</section>

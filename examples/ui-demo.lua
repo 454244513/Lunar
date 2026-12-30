@@ -66,7 +66,8 @@ local palette = window:CreateColorpicker({
 	},
 	persist = false,
 	callback = function(color, transparency, id)
-		paletteStatus.Text = string.format("%s %s · %d%% transparent", id, color:ToHex(), math.round(transparency * 100))
+		paletteStatus.Text =
+			string.format("%s %s · %d%% transparent", id, color:ToHex(), math.round(transparency * 100))
 	end,
 })
 palette:SelectColor("fill")

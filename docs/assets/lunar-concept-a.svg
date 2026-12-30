@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="moonGradA" x1="18%" y1="12%" x2="82%" y2="88%">
+      <stop offset="0%" stop-color="#eef2fb"/>
+      <stop offset="48%" stop-color="#8cb9fc"/>
+      <stop offset="100%" stop-color="#4e8af0"/>
+    </linearGradient>
+    <linearGradient id="starGradA" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#75aafb"/>
+    </linearGradient>
+    <mask id="crescentMaskA">
+      <rect width="512" height="512" fill="black"/>
+      <circle cx="248" cy="256" r="184" fill="white"/>
+      <circle cx="322" cy="194" r="148" fill="black"/>
+    </mask>
+  </defs>
+  <circle cx="248" cy="256" r="184" fill="url(#moonGradA)" mask="url(#crescentMaskA)"/>
+  <path d="M340 132 C344 162 356 174 386 178 C356 182 344 194 340 224 C336 194 324 182 294 178 C324 174 336 162 340 132 Z" fill="url(#starGradA)"/>
+</svg>

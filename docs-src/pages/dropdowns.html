@@ -1,0 +1,30 @@
+<h1>Dropdowns</h1>
+<p class="intro">Choose one or more options from a menu.</p>
+<section id="create">
+  <h2>Example</h2>
+  <pre><code class="language-lua">local dropdown = window:CreateDropdown({
+parent = group,
+text = "Effects",
+options = { "Pulse", "Steady", "Breathing" },
+multiple = true,
+default = { "Pulse" },
+callback = function(selected)
+    print(table.concat(selected, ", "))
+end,
+})</code></pre>
+</section>
+<section id="configuration">
+  <h2>Configuration</h2>
+  <p>Choose a <a href="groups.html#controls">parent container</a> for this control.</p>
+  <dl class="fields">
+<div><dt><code>text</code> <span>string</span></dt><dd>The menu label.</dd></div>
+<div><dt><code>options</code> <span>{ string }</span></dt><dd>The available choices.</dd></div>
+<div><dt><code>multiple</code> <span>boolean, optional</span></dt><dd>Allows selecting more than one option.</dd></div>
+<div><dt><code>default</code> <span>string or { string }, optional</span></dt><dd>The initial choice or list of choices.</dd></div>
+<div><dt><code>callback</code> <span>function, optional</span></dt><dd>Receives a string in single-select mode or a list in multiselect mode.</dd></div>
+<div><dt><code>optionColors</code> <span>table, optional</span></dt><dd>Maps option names to Color3 values.</dd></div></dl>
+</section>
+<section id="methods">
+  <h2>Update the selection</h2>
+  <p>Call <code>dropdown:Set(value, notify?)</code> to change the selection or <code>dropdown:Refresh(newOptions, value?)</code> to replace the option list.</p>
+</section>

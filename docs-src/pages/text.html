@@ -1,0 +1,20 @@
+<h1>Text</h1>
+<p class="intro">Add explanatory text inside a group or column.</p>
+<section id="create">
+  <h2>Example</h2>
+  <pre><code class="language-lua">local label = window:CreateText({
+parent = group,
+text = "Changes apply immediately.",
+})</code></pre>
+</section>
+<section id="configuration">
+  <h2>Configuration</h2>
+  <p>Choose a <a href="groups.html#controls">parent container</a> for this control.</p>
+  <dl class="fields">
+<div><dt><code>text</code> <span>string</span></dt><dd>Text to display.</dd></div>
+<div><dt><code>color</code> <span>Color3, optional</span></dt><dd>Overrides the theme’s secondary text color.</dd></div></dl>
+</section>
+<section id="methods">
+  <h2>Returned label</h2>
+  <p>Returns a <code>TextLabel</code> with wrapping and automatic height.</p>
+</section>

@@ -1,0 +1,17 @@
+std = "roblox+lunar"
+
+[lints]
+empty_if = "deny"
+if_same_then_else = "deny"
+almost_swapped = "deny"
+duplicate_keys = "deny"
+suspicious_reverse_loop = "deny"
+unused_variable = "warn"
+shadowing = "allow"
+global_usage = "allow"
+mixed_table = "allow"
+multiple_statements = "allow"
+parenthese_conditions = "allow"
+compare_nan = "deny"
+roblox_manual_fromscale_or_fromoffset = "allow"
+deprecated = "allow"

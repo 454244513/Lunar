@@ -1,0 +1,36 @@
+{
+  "pure": [
+    "core/pure"
+  ],
+  "modules": [
+    "core/theme",
+    "core/dom",
+    "window/shell",
+    "core/locale",
+    "core/ui",
+    "core/feedback",
+    "core/icons",
+    "window/controls",
+    "window/layout",
+    "window/components",
+    "controls/toggle",
+    "overlays/init",
+    "controls/stat",
+    "controls/slider",
+    "controls/dropdown",
+    "controls/button",
+    "controls/input",
+    "controls/colorpicker",
+    "controls/display",
+    "core/motion",
+    "window/tabs",
+    "window/overview",
+    "window/roster",
+    "window/tab_api",
+    "saving/configuration",
+    "window/settings",
+    "feedback/notifications",
+    "feedback/popups",
+    "window/lifecycle"
+  ]
+}

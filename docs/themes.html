@@ -60,7 +60,7 @@
     <section id="built-in">
       <h2>Switch themes</h2>
       <p>Lunar defaults to <code>Dark</code>. It also includes <code>Light</code>, <code>Cobalt</code>, and <code>Ember</code>.</p><pre><code class="language-lua">local window = Lunar:CreateWindow({ title = "Lunar", theme = "Cobalt" })
-window:ChangeTheme("Ember")</code></pre>
+    window:ChangeTheme("Ember")</code></pre>
     </section>
     <section id="custom">
       <h2>Define a custom theme</h2>
@@ -73,7 +73,7 @@ window:ChangeTheme("Ember")</code></pre>
         },
     },
     theme = "Violet",
-})</code></pre><p>To use a single custom palette, pass its color table directly as <code>theme</code>. It appears as <code>Custom</code> in the menu. Use <code>RegisterTheme(name, colors, base?)</code> to register a theme at runtime and optionally inherit from a different palette.</p><div class="note"><strong>When loading a saved profile</strong><p>Register saved custom themes through <code>themes</code> during window creation so their names are available when the profile loads.</p></div>
+    })</code></pre><p>To use a single custom palette, pass its color table directly as <code>theme</code>. It appears as <code>Custom</code> in the menu. Use <code>RegisterTheme(name, colors, base?)</code> to register a theme at runtime and optionally inherit from a different palette.</p><div class="note"><strong>When loading a saved profile</strong><p>Register saved custom themes through <code>themes</code> during window creation so their names are available when the profile loads.</p></div>
     </section>
     <footer class="pager"><a href="saving.html">Next: Saving <span aria-hidden="true">→</span></a></footer>
   </main>

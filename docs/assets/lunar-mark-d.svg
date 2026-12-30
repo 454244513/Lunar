@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
+  <!-- Lunar Mark D: Sliced Architectural Crescent (Sirius monochrome style) -->
+  <!-- Upper crescent horn -->
+  <path fill="#FFFFFF" d="M272 56C152.7 56 56 152.7 56 272C56 300.2 61.4 327.1 71.2 351.8C75.7 363.2 90.7 365.4 98.4 355.8L177.8 256.8C176.6 248.4 176 239.8 176 231C176 164.2 214.2 106.3 270.0 77.7C280.6 72.3 283.9 56 272 56Z"/>
+  <!-- Lower crescent sweep separated by crisp diagonal channel -->
+  <path fill="#FFFFFF" d="M214.2 296.5L133.5 397.2C127.0 405.3 129.6 417.3 138.9 421.8C172.0 437.9 209.1 447 248.4 447C337.9 447 415.1 395.5 452.4 320.4C458.1 308.9 448.1 296.1 435.7 299.4C417.7 304.2 398.7 306.8 379.1 306.8C322.6 306.8 272.2 280.4 239.6 239.2C231.5 229.0 215.9 233.6 214.2 246.6V296.5Z"/>
+</svg>

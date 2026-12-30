@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" fill="none">
+  <defs>
+    <linearGradient id="c2-moon" x1="120" y1="96" x2="380" y2="416" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#eef2fb"/>
+      <stop offset="50%" stop-color="#75aafb"/>
+      <stop offset="100%" stop-color="#2b5bb8"/>
+    </linearGradient>
+    <linearGradient id="c2-ring" x1="64" y1="352" x2="448" y2="160" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#75aafb" stop-opacity="0.25"/>
+      <stop offset="50%" stop-color="#eef2fb"/>
+      <stop offset="100%" stop-color="#75aafb" stop-opacity="0.9"/>
+    </linearGradient>
+  </defs>
+  <!-- Back half of orbital ring -->
+  <path d="M98 328C62 294 94 218 176 168C258 118 356 106 404 140" stroke="url(#c2-ring)" stroke-width="18" stroke-linecap="round" opacity="0.4"/>
+  <!-- Bold Crescent -->
+  <path fill="url(#c2-moon)" d="M254 88C157.9 88 80 165.9 80 262C80 358.1 157.9 436 254 436C325.4 436 386.8 393.0 413.7 331.4C394.2 342.4 371.7 348.7 347.7 348.7C273.6 348.7 213.5 288.6 213.5 214.5C213.5 166.6 238.6 124.6 276.4 100.8C269.1 92.6 261.7 88 254 88Z"/>
+  <!-- Front half of orbital ring slicing across -->
+  <path d="M404 140C444 172 414 252 330 304C246 356 142 366 98 328" stroke="url(#c2-ring)" stroke-width="22" stroke-linecap="round"/>
+  <!-- Orbital node dot -->
+  <circle cx="386" cy="242" r="14" fill="#eef2fb"/>
+</svg>

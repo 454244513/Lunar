@@ -1,0 +1,45 @@
+<h1>Color pickers</h1>
+<p class="intro">Choose a color and adjust its transparency.</p>
+<section id="create">
+  <h2>Example</h2>
+  <pre><code class="language-lua">local color = window:CreateColorpicker({
+parent = group,
+text = "Accent",
+default = Color3.fromRGB(51, 153, 255),
+transparency = 0.2,
+callback = function(value, transparency)
+    print(value, transparency)
+end,
+})</code></pre>
+</section>
+<section id="multiple">
+  <h2>Multiple color swatches</h2>
+  <p>Pass <code>colors</code> with one to eight entries. Each entry needs a unique <code>id</code> and a <code>default</code> color. Use <code>text</code> to label a swatch and <code>transparency</code> to set its initial transparency.</p>
+  <pre><code class="language-lua">local palette = window:CreateColorpicker({
+parent = group,
+text = "Palette",
+colors = {
+    { id = "accent", default = Color3.fromRGB(51, 153, 255) },
+    { id = "fill", default = Color3.fromRGB(123, 214, 178), transparency = 0.35 },
+},
+callback = function(color, transparency, id)
+    print(id, color, transparency)
+end,
+})
+palette:SelectColor("fill")
+palette:SetTransparency(0.5, true)</code></pre>
+  <p>The first entry is selected initially. <code>SelectColor(id)</code> changes the selection. <code>Set</code> and <code>SetTransparency</code> then update the selected swatch.</p>
+</section>
+<section id="configuration">
+  <h2>Configuration</h2>
+  <p>Choose a <a href="groups.html#controls">parent container</a> for this control.</p>
+  <dl class="fields">
+<div><dt><code>text</code> <span>string</span></dt><dd>The picker label.</dd></div>
+<div><dt><code>default</code> <span>Color3</span></dt><dd>The initial color for a single-color picker.</dd></div>
+<div><dt><code>transparency</code> <span>number, optional</span></dt><dd>A value from 0 for opaque to 1 for transparent.</dd></div>
+<div><dt><code>callback</code> <span>function, optional</span></dt><dd>Receives the color and transparency, followed by the swatch ID for a multi-color picker.</dd></div></dl>
+</section>
+<section id="methods">
+  <h2>Update the color</h2>
+  <p>Use <code>color:Set(value, notify?)</code> to change the color and <code>color:SetTransparency(value, notify?)</code> to change transparency.</p>
+</section>

@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="outerGradC" x1="12%" y1="8%" x2="88%" y2="92%">
+      <stop offset="0%" stop-color="#eef2fb"/>
+      <stop offset="45%" stop-color="#75aafb"/>
+      <stop offset="100%" stop-color="#2b5db8"/>
+    </linearGradient>
+    <linearGradient id="innerGradC" x1="20%" y1="15%" x2="80%" y2="85%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#75aafb" stop-opacity="0.25"/>
+    </linearGradient>
+    <mask id="outerMaskC">
+      <rect width="512" height="512" fill="black"/>
+      <circle cx="256" cy="256" r="186" fill="white"/>
+      <circle cx="332" cy="186" r="154" fill="black"/>
+    </mask>
+    <mask id="innerMaskC">
+      <rect width="512" height="512" fill="black"/>
+      <circle cx="256" cy="256" r="156" fill="white"/>
+      <circle cx="312" cy="206" r="136" fill="black"/>
+    </mask>
+  </defs>
+  <circle cx="256" cy="256" r="186" fill="url(#outerGradC)" mask="url(#outerMaskC)"/>
+  <circle cx="256" cy="256" r="156" fill="url(#innerGradC)" mask="url(#innerMaskC)"/>
+  <circle cx="354" cy="164" r="22" fill="#eef2fb"/>
+</svg>

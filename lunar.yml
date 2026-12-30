@@ -1,0 +1,40 @@
+---
+base: roblox
+globals:
+  game.HttpGet:
+    method: true
+    args:
+      - type: string
+  gethui:
+    args: []
+  readfile:
+    args:
+      - type: string
+  writefile:
+    args:
+      - type: string
+      - type: string
+  isfile:
+    args:
+      - type: string
+  isfolder:
+    args:
+      - type: string
+  makefolder:
+    args:
+      - type: string
+  delfile:
+    args:
+      - type: string
+  listfiles:
+    args:
+      - type: string
+  loadstring:
+    args:
+      - type: string
+      - type: string
+        required: false
+  getfenv:
+    args:
+      - type: number
+        required: false

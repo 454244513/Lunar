@@ -65,11 +65,11 @@
     translations = {
         fr = { ["Enable effects"] = "Activer les effets" },
     },
-})
-window:RegisterTranslations({
+    })
+    window:RegisterTranslations({
     fr = { ["Settings"] = "Parametres" },
-})
-window:SetLocale("fr")</code></pre><p>Key each catalog by locale ID, then by the original English text. A regional locale can fall back to its base language, such as <code>fr-ca</code> to <code>fr</code>. An optional <code>translator(source, localeId)</code> runs before the catalogs. Return <code>nil</code> or an empty string to continue with the catalogs.</p>
+    })
+    window:SetLocale("fr")</code></pre><p>Key each catalog by locale ID, then by the original English text. A regional locale can fall back to its base language, such as <code>fr-ca</code> to <code>fr</code>. An optional <code>translator(source, localeId)</code> runs before the catalogs. Return <code>nil</code> or an empty string to continue with the catalogs.</p>
     </section>
   </main>
   <nav class="outline" aria-label="On this page"><p>On this page</p><a href="#catalogs">Use translation catalogs</a></nav>

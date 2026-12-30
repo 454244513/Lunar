@@ -58,7 +58,7 @@
     <h1>Sliders</h1>
     <p class="intro">Pick a numeric value within a defined range.</p>
     <section id="create">
-      <h2>Use CreateSlider</h2>
+      <h2>Example</h2>
       <pre><code class="language-lua">local slider = window:CreateSlider({
     parent = group,
     text = "Intensity",
@@ -71,26 +71,27 @@
     callback = function(value)
         print(value)
     end,
-})</code></pre>
+    })</code></pre>
     </section>
     <section id="configuration">
       <h2>Configuration</h2>
-      <dl class="fields"><div><dt><code>parent</code> <span>Instance</span></dt><dd>The group or column that contains the slider.</dd></div>
-<div><dt><code>text</code> <span>string</span></dt><dd>The slider label.</dd></div>
-<div><dt><code>min / max</code> <span>number</span></dt><dd>The lower and upper limits.</dd></div>
-<div><dt><code>default</code> <span>number</span></dt><dd>The initial value.</dd></div>
-<div><dt><code>step</code> <span>number, optional</span></dt><dd>The increment between values.</dd></div>
-<div><dt><code>tag</code> <span>string, optional</span></dt><dd>Show a short badge beside the slider label. See <a href="tags.html">Tags</a> for standalone labels.</dd></div>
-<div><dt><code>suffix / valueLabels</code> <span>string / table, optional</span></dt><dd>Append a unit or use custom labels for specific values.</dd></div>
-<div><dt><code>callback</code> <span>function, optional</span></dt><dd>Receives the updated numeric value.</dd></div></dl>
+      <p>Choose a <a href="groups.html#controls">parent container</a> for this control.</p>
+      <dl class="fields">
+    <div><dt><code>text</code> <span>string</span></dt><dd>The slider label.</dd></div>
+    <div><dt><code>min / max</code> <span>number</span></dt><dd>The lower and upper limits.</dd></div>
+    <div><dt><code>default</code> <span>number</span></dt><dd>The initial value.</dd></div>
+    <div><dt><code>step</code> <span>number, optional</span></dt><dd>The increment between values.</dd></div>
+    <div><dt><code>tag</code> <span>string, optional</span></dt><dd>Show a short badge beside the slider label. See <a href="tags.html">Tags</a> for standalone labels.</dd></div>
+    <div><dt><code>suffix / valueLabels</code> <span>string / table, optional</span></dt><dd>Append a unit or use custom labels for specific values.</dd></div>
+    <div><dt><code>callback</code> <span>function, optional</span></dt><dd>Receives the updated numeric value.</dd></div></dl>
     </section>
     <section id="methods">
-      <h2>Working with the result</h2>
+      <h2>Set the value</h2>
       <p>Call <code>slider:Set(value, notify?, instant?)</code> to update the value programmatically.</p>
     </section>
     <footer class="pager"><a href="dropdowns.html">Next: Dropdowns <span aria-hidden="true">→</span></a></footer>
   </main>
-  <nav class="outline" aria-label="On this page"><p>On this page</p><a href="#create">Use CreateSlider</a><a href="#configuration">Configuration</a><a href="#methods">Working with the result</a></nav>
+  <nav class="outline" aria-label="On this page"><p>On this page</p><a href="#create">Example</a><a href="#configuration">Configuration</a><a href="#methods">Set the value</a></nav>
 </div>
 </body>
 </html>

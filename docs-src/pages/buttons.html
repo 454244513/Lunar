@@ -1,0 +1,26 @@
+<h1>Buttons</h1>
+<p class="intro">Run an action when a button is pressed.</p>
+<section id="create">
+  <h2>Example</h2>
+  <pre><code class="language-lua">local button = window:CreateButton({
+parent = group,
+text = "Show notification",
+icon = "house",
+callback = function()
+    window:Notify({ message = "Button pressed." })
+end,
+})</code></pre>
+</section>
+<section id="configuration">
+  <h2>Configuration</h2>
+  <p>Choose a <a href="groups.html#controls">parent container</a> for this control.</p>
+  <dl class="fields">
+<div><dt><code>text</code> <span>string</span></dt><dd>The button label.</dd></div>
+<div><dt><code>callback</code> <span>function, optional</span></dt><dd>Runs when the button is activated.</dd></div>
+<div><dt><code>description</code> <span>string, optional</span></dt><dd>Explanatory text for the button.</dd></div>
+<div><dt><code>icon</code> <span>number or string, optional</span></dt><dd>An <a href="icons.html">image asset or registered icon name</a>.</dd></div></dl>
+</section>
+<section id="methods">
+  <h2>Remove a button</h2>
+  <p>Call <code>button:Destroy()</code> to remove the control.</p>
+</section>
